@@ -1,0 +1,3 @@
+# AI benchmarks
+
+See [BENCHMARK_REPORT.md](BENCHMARK_REPORT.md) for all 21 saved experiment summaries. The current executable harness lives in `../triage/ai_benchmark_v0.4.5.py` (also imported by the worker). From `triage/`, `python -B ai_benchmark_v0.4.5.py --dry-run --prompt soc_action_prompt_v0.6.6.txt` prepares cases without generation. A real benchmark is optional and requires Ollama and the selected local model. Use `--prompt soc_action_prompt_v0.6.6.txt --input triage_input.json` for the final configuration. Raw historical files remain private; not all historical harnesses are available for exact reproduction.

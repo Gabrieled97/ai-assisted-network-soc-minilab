@@ -1,0 +1,939 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><title>AI-Assisted Network SOC MiniLab | Dashboard</title><style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#131e30;--panel2:#18263a;--line:#2c3b50;--text:#eef4fc;--muted:#a9bad0;--cyan:#69d5e8;--green:#73d8a7;--amber:#f2c477;--red:#ff9b9b;--blue:#94baff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.55 system-ui,Segoe UI,sans-serif}main{max-width:1440px;margin:auto;padding:28px 28px 40px}header{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:20px;margin-bottom:20px}h1{font-size:clamp(25px,3vw,34px);line-height:1.15;margin:4px 0 6px;letter-spacing:-.7px}h2{font-size:19px;margin:0 0 12px}h3{font-size:16px;margin:0 0 8px}p{margin:6px 0 10px}.eyebrow{font-size:11px;letter-spacing:1.7px;color:var(--cyan);font-weight:750}.muted{color:var(--muted)}.small,small{font-size:12px;color:var(--muted)}.stamp{font-size:12px;color:var(--muted);text-align:right}nav{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}a{color:var(--cyan);text-decoration:none}a:hover{text-decoration:underline}a:focus-visible,summary:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}.panel,.metric,article,.notice{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}.section{margin:22px 0}.sectionhead{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:18px 0}.metric{padding:14px 16px}.metric strong{display:block;font-size:30px;font-weight:720;line-height:1.2;color:var(--cyan);margin:7px 0 2px}.metric .label{font-size:12px;color:var(--muted);font-weight:600}.metric.good strong{color:var(--green)}.metric.review strong{color:var(--amber)}.metric.error strong{color:var(--red)}.attack-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:10px}.tech{background:var(--panel2);border:1px solid var(--line);padding:14px;border-radius:9px;min-width:0;overflow-wrap:anywhere}.tech .num{float:right;font-size:25px;font-weight:700;color:var(--cyan);line-height:1.1;margin-left:10px}.tech h3{margin:4px 0;font-size:15px}.tech .tid{font:600 12px ui-monospace,Consolas,monospace;color:var(--cyan)}.tech .track{margin-top:13px}.tech.unmapped .num,.tech.unmapped .tid{color:var(--muted)}.charts{display:grid;grid-template-columns:1.3fr 1fr;gap:12px}.chart-row{display:grid;grid-template-columns:minmax(125px,1.3fr) minmax(70px,1fr) 24px;align-items:center;gap:10px;margin:10px 0}.chart-row .label{font-size:12px;overflow-wrap:anywhere}.track{height:8px;background:#26374c;border-radius:20px;overflow:hidden}.fill{height:100%;background:var(--cyan);border-radius:20px}.fill.medium{background:var(--amber)}.fill.high,.fill.critical{background:var(--red)}.fill.low{background:var(--blue)}.fill.info{background:var(--muted)}.fill.good{background:var(--green)}.fill.review{background:var(--amber)}.fill.other{background:var(--muted)}.count{font-variant-numeric:tabular-nums;text-align:right;font-size:12px}.notice{margin:16px 0;border-left:3px solid var(--amber);font-size:12px;color:var(--muted);padding:11px 15px}.notice strong{color:var(--text)}.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}table{width:100%;border-collapse:collapse;text-align:left;background:var(--panel);font-size:13px}th,td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:middle}th{font-size:11px;text-transform:uppercase;letter-spacing:.7px;color:var(--muted);background:var(--panel2)}tr:last-child td{border-bottom:0}td:first-child{min-width:190px}td .sub{display:block;font-size:11px;color:var(--muted);margin-top:3px;overflow-wrap:anywhere}.case-name{font-weight:650}.tag{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);padding:3px 8px;border-radius:5px;font-size:11px;color:var(--muted);white-space:normal;margin:2px 3px 2px 0}.tag.good{color:var(--green);border-color:#315c50;background:#18342f}.tag.review,.tag.medium{color:var(--amber);border-color:#675335;background:#302a23}.tag.high,.tag.critical,.tag.error{color:var(--red);border-color:#74434b;background:#38232e}.tag.low{color:var(--blue)}.tag.candidate{color:var(--cyan)}.tag.info{color:var(--muted)}.network{display:flex;align-items:center;gap:9px;flex-wrap:wrap;font:12px ui-monospace,Consolas,monospace}.network span{color:var(--muted)}article{margin:12px 0;scroll-margin-top:12px;overflow-wrap:anywhere}article:target{border-color:var(--cyan)}.case-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}article h3{font-size:19px;margin:3px 0 6px}.case-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:9px;margin:12px 0}.mini{background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:10px 12px;overflow-wrap:anywhere}.mini strong{display:block;font-size:14px;margin-top:3px}.mini .small{font-size:11px}.split{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}.inner{background:var(--bg);border:1px solid var(--line);padding:14px;border-radius:8px;min-width:0}.inner h4{margin:0 0 6px;font-size:13px}.action{border-left:3px solid var(--cyan)}.action p{white-space:pre-wrap}.correlation-flow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}.node{padding:7px 9px;border:1px solid var(--line);border-radius:6px;background:var(--panel2);font-size:12px}.arrow{color:var(--cyan)}details{border-top:1px solid var(--line);margin-top:10px;padding-top:10px}summary{cursor:pointer;color:var(--cyan);font-weight:600}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--bg);padding:12px;border-radius:6px;font:12px/1.5 ui-monospace,Consolas,monospace}footer{margin-top:26px;color:var(--muted);font-size:12px}code{overflow-wrap:anywhere}ul{padding-left:22px}.definition{margin:10px 0;font-size:12px;color:var(--muted)}
+.integrity-section{margin:14px 0}.integrity-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:9px}.integrity-tile{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px;min-width:0}.integrity-tile .tag{margin-top:7px}.integrity-tile h4{margin:0 0 5px;font-size:13px}.integrity-tile p{margin:5px 0 0;font-size:12px;color:var(--muted)}
+@media(max-width:850px){.charts,.split{grid-template-columns:1fr}main{padding:18px 14px}.stamp{text-align:left}}@media(max-width:420px){.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.metric{padding:12px}.metric strong{font-size:26px}.panel,article{padding:13px}.chart-row{grid-template-columns:minmax(100px,1fr) 1fr 20px;gap:6px}}
+</style></head><body><main id="inventory-top"><aside role="note" style="border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin-bottom:16px;color:var(--muted)"><strong style="color:var(--text)">Historical lab demo — exported reports</strong><br>Six saved cases from the controlled lab. This is not live monitoring. The original case archives and AI attempt artifacts referenced below are not distributed with this demo. Displayed validation statuses reflect the original run, not a new verification or human approval.</aside><header><div><div class="eyebrow">AI-ASSISTED NETWORK SOC MINILAB</div><h1>Security Operations Dashboard</h1><p class="muted">Network detection &amp; AI-assisted investigation</p><nav aria-label="Dashboard navigation"><a href="#attack">MITRE ATT&amp;CK</a><a href="#overview">Overview</a><a href="#cases">Security Cases</a></nav></div><div class="stamp">READ-ONLY REPORT VIEWER<br>Generated (UTC): 2026-12-05T22:31:24+00:00</div></header><section id="attack" class="panel"><div class="sectionhead"><h2>MITRE ATT&amp;CK</h2><span class="small">Candidate mappings · detection members</span></div><div class="attack-grid"><div class="tech"><span class="num">4</span><div class="tid">T1046</div><h3>Network Service Discovery</h3><div class="small">Discovery · TA0007</div><div class="track" aria-hidden="true"><div class="fill " style="width:57.14%"></div></div></div><div class="tech"><span class="num">1</span><div class="tid">T1110.001</div><h3>Password Guessing</h3><div class="small">Credential Access · TA0006</div><div class="track" aria-hidden="true"><div class="fill " style="width:14.29%"></div></div></div><div class="tech"><span class="num">1</span><div class="tid">T1595.003</div><h3>Wordlist Scanning</h3><div class="small">Reconnaissance · TA0043</div><div class="track" aria-hidden="true"><div class="fill " style="width:14.29%"></div></div></div><div class="tech unmapped"><span class="num">1</span><div class="tid">NOT MAPPED</div><h3>Not mapped</h3><div class="small">No candidate technique displayed</div><div class="track" aria-hidden="true"><div class="fill other" style="width:14.29%"></div></div></div></div><p class="definition">Mappings describe possible behavior, not confirmed attacks. Counts are per detection member; a member may have multiple candidate techniques.</p></section><section id="overview" class="section"><h2>Investigation overview</h2><div class="metrics"><div class="metric "><div class="label">Security Cases</div><strong>6</strong><div class="small">Investigative cases</div></div><div class="metric "><div class="label">Detection Members</div><strong>7</strong><div class="small">Alerts across cases</div></div><div class="metric "><div class="label">Correlated Cases</div><strong>1</strong><div class="small">Multi-alert investigations</div></div><div class="metric good"><div class="label">AI Validation Passed</div><strong>6</strong><div class="small">Automatic checks</div></div><div class="metric review"><div class="label">Awaiting Analyst Review</div><strong>6</strong><div class="small">Human review required</div></div><div class="metric "><div class="label">Read Warnings</div><strong>0</strong><div class="small">Report loading issues</div></div></div><div class="charts"><div class="panel"><div class="sectionhead"><h3>Detection distribution</h3><span class="small">7 members</span></div><div class="chart-row"><span class="label">TCP Port Scanning</span><div class="track" aria-hidden="true"><div class="fill " style="width:28.57%"></div></div><span class="count">2</span></div><div class="chart-row"><span class="label">Service Discovery</span><div class="track" aria-hidden="true"><div class="fill " style="width:28.57%"></div></div><span class="count">2</span></div><div class="chart-row"><span class="label">Suspicious HTTP Requests</span><div class="track" aria-hidden="true"><div class="fill " style="width:14.29%"></div></div><span class="count">1</span></div><div class="chart-row"><span class="label">Anomalous ICMP Traffic</span><div class="track" aria-hidden="true"><div class="fill " style="width:14.29%"></div></div><span class="count">1</span></div><div class="chart-row"><span class="label">SSH Failed Login</span><div class="track" aria-hidden="true"><div class="fill " style="width:14.29%"></div></div><span class="count">1</span></div></div><div class="panel"><h3>Case severity</h3><div class="chart-row"><span class="label">Critical</span><div class="track" aria-hidden="true"><div class="fill critical" style="width:0%"></div></div><span class="count">0</span></div><div class="chart-row"><span class="label">High</span><div class="track" aria-hidden="true"><div class="fill high" style="width:0%"></div></div><span class="count">0</span></div><div class="chart-row"><span class="label">Medium</span><div class="track" aria-hidden="true"><div class="fill medium" style="width:100%"></div></div><span class="count">6</span></div><div class="chart-row"><span class="label">Low</span><div class="track" aria-hidden="true"><div class="fill low" style="width:0%"></div></div><span class="count">0</span></div><div class="chart-row"><span class="label">Info</span><div class="track" aria-hidden="true"><div class="fill info" style="width:0%"></div></div><span class="count">0</span></div><h3 style="margin-top:18px">AI validation status</h3><div class="chart-row"><span class="label">AI Validation Passed</span><div class="track" aria-hidden="true"><div class="fill good" style="width:100%"></div></div><span class="count">6</span></div></div></div></section><div class="notice"><strong>Read-only reports.</strong> Regenerate this page to see new cases. No live health or delivery acknowledgement. Empty results do not prove the absence of threats. AI validation is not confirmation of factual accuracy or malicious activity. All AI recommendations require human review; no response is executed.</div><section id="cases" class="section"><div class="sectionhead"><h2>Security Cases</h2><span class="small">Newest first · select a case for investigation details</span></div><div class="table-wrap"><table><thead><tr><th>Investigation</th><th>Detected (UTC)</th><th>Severity</th><th>Source → Destination</th><th>ATT&amp;CK</th><th>AI / Analyst</th></tr></thead><tbody><tr><td><a class="case-name" href="#case-0">Possible Network Reconnaissance</a><span class="sub">RECON-d9b18a922417</span></td><td title="2026-12-05T21:47:04.672962748Z">2026-12-05 21:47:04</td><td><span class="tag medium">Medium</span></td><td><div class="network">192.168.1.10<span>→</span>192.168.1.20</div></td><td><span class="tag candidate">T1046 · candidate</span></td><td><span class="tag good">AI Validation Passed</span><br><span class="tag review">Awaiting Analyst Review</span></td></tr><tr><td><a class="case-name" href="#case-1">Suspicious HTTP Requests</a><span class="sub">HTTP-001</span></td><td title="2026-12-05T21:41:25.016631921Z">2026-12-05 21:41:25</td><td><span class="tag medium">Medium</span></td><td><div class="network">192.168.1.10<span>→</span>192.168.1.20</div></td><td><span class="tag candidate">T1595.003 · candidate</span></td><td><span class="tag good">AI Validation Passed</span><br><span class="tag review">Awaiting Analyst Review</span></td></tr><tr><td><a class="case-name" href="#case-2">Anomalous ICMP Traffic</a><span class="sub">ICMP-001</span></td><td title="2026-12-05T21:34:50.459125255Z">2026-12-05 21:34:50</td><td><span class="tag medium">Medium</span></td><td><div class="network">192.168.1.10<span>→</span>192.168.1.20</div></td><td><span class="tag info">Not mapped</span></td><td><span class="tag good">AI Validation Passed</span><br><span class="tag review">Awaiting Analyst Review</span></td></tr><tr><td><a class="case-name" href="#case-3">SSH Failed Login</a><span class="sub">SSH-001</span></td><td title="2026-12-05T21:29:57.021217Z">2026-12-05 21:29:57</td><td><span class="tag medium">Medium</span></td><td><div class="network">192.168.1.10<span>→</span>192.168.1.20</div></td><td><span class="tag candidate">T1110.001 · candidate</span></td><td><span class="tag good">AI Validation Passed</span><br><span class="tag review">Awaiting Analyst Review</span></td></tr><tr><td><a class="case-name" href="#case-4">Service Discovery</a><span class="sub">SERVICE-001</span></td><td title="2026-12-05T21:23:08.989754421Z">2026-12-05 21:23:08</td><td><span class="tag medium">Medium</span></td><td><div class="network">192.168.1.10<span>→</span>192.168.1.20</div></td><td><span class="tag candidate">T1046 · candidate</span></td><td><span class="tag good">AI Validation Passed</span><br><span class="tag review">Awaiting Analyst Review</span></td></tr><tr><td><a class="case-name" href="#case-5">TCP Port Scanning</a><span class="sub">PORT-SCAN-001</span></td><td title="2026-12-05T21:06:56.541722455Z">2026-12-05 21:06:56</td><td><span class="tag medium">Medium</span></td><td><div class="network">192.168.1.10<span>→</span>192.168.1.20</div></td><td><span class="tag candidate">T1046 · candidate</span></td><td><span class="tag good">AI Validation Passed</span><br><span class="tag review">Awaiting Analyst Review</span></td></tr></tbody></table></div></section><section class="section"><h2>Investigation details</h2><article id="case-0"><div class="case-head"><div><div class="eyebrow">INVESTIGATION</div><h3>Possible Network Reconnaissance</h3><span class="small">RECON-d9b18a922417</span></div><div><span class="tag medium">Medium</span><span class="tag good">AI Validation Passed</span><span class="tag review">Awaiting Analyst Review</span></div></div><div class="case-meta"><div class="mini"><span class="small">MITRE ATT&amp;CK</span><div><span class="tag candidate">T1046 · candidate</span></div></div><div class="mini"><span class="small">Source → Destination</span><strong>192.168.1.10 → 192.168.1.20</strong></div><div class="mini"><span class="small">Detected (UTC)</span><strong>2026-12-05 21:47:04</strong></div><div class="mini"><span class="small">AI model</span><strong>qwen3:4b-instruct</strong></div></div><div class="inner"><h4>Correlated activity</h4><div class="correlation-flow"><span class="node">TCP Port Scanning</span><span class="arrow">→</span><span class="node">Service Discovery</span><span class="arrow">→</span><span class="node">One investigation</span></div><span class="small">Gap: 6.879963353 s · Shared capture: True · Possible relationship, not proof of a common incident.</span></div><div class="split"><div class="inner"><h4>Detection summary · Python</h4><p>PORT-SCAN-001: 50 initial TCP SYN packets targeted 50 distinct destination ports. The distinct-port threshold of 50 was met. Observed span: 0.012121651 s; configured window: 1 s. SERVICE-001: 5 matched HTTP exchanges used 4 distinct paths; 3 distinct paths returned errors. The path and error-path thresholds were met and met, respectively. Observed span: 0.064944434 s; configured window: 1 s.</p></div><div class="inner action"><h4>AI Recommended Action</h4><p>Verify the source IP 192.168.1.10&#x27;s network activity logs for prior connections to 192.168.1.20 to determine if the port scan and service discovery activities are part of a known legitimate process or unauthorized behavior.</p><small>Analyst review required. No response is executed.</small></div></div><div class="case-meta"><div class="mini"><span class="small">PORT-SCAN-001 · Distinct ports</span><strong>50</strong></div><div class="mini"><span class="small">PORT-SCAN-001 · Initial SYNs</span><strong>50</strong></div><div class="mini"><span class="small">PORT-SCAN-001 · Evidence records</span><strong>50</strong></div><div class="mini"><span class="small">SERVICE-001 · HTTP exchanges</span><strong>5</strong></div><div class="mini"><span class="small">SERVICE-001 · Distinct paths</span><strong>4</strong></div><div class="mini"><span class="small">SERVICE-001 · Error paths</span><strong>3</strong></div><div class="mini"><span class="small">SERVICE-001 · Evidence records</span><strong>5</strong></div></div><section class="integrity-section"><h3>Data Integrity &amp; Evidence Handling</h3><div class="integrity-grid"><div class="integrity-tile"><h4>Input Integrity</h4><span class="tag good">No issues detected</span><p>No issues reported by the implemented input checks; not proof of complete integrity.</p></div><div class="integrity-tile"><h4>AI Evidence Scope</h4><strong>Aggregated facts &amp; validated network identifiers</strong><p>Original evidence is not passed directly to the AI under this scope.</p></div><div class="integrity-tile"><h4>Original Evidence</h4><strong><code>case_original.json</code></strong><p>Retention indicated by the report; file presence is not checked here.</p></div></div></section><details><summary>Technical identifiers and status codes</summary><pre>{
+  &quot;metadata&quot;: {
+    &quot;case_id&quot;: &quot;case-d9b18a9224174baca79356ce3e9b15e99747e949a55c0dd502ed69c2380f68b0&quot;,
+    &quot;case_name&quot;: &quot;RECON-d9b18a922417&quot;,
+    &quot;title&quot;: &quot;Possible Network Reconnaissance&quot;,
+    &quot;case_type&quot;: &quot;possible_network_reconnaissance&quot;,
+    &quot;source_ip&quot;: &quot;192.168.1.10&quot;,
+    &quot;destination_ip&quot;: &quot;192.168.1.20&quot;,
+    &quot;detection_severity&quot;: &quot;medium&quot;,
+    &quot;detection_time_utc&quot;: &quot;2026-12-05T21:47:04.672962748Z&quot;,
+    &quot;ai_model_requested&quot;: &quot;qwen3:4b-instruct&quot;,
+    &quot;ai_model_returned&quot;: &quot;qwen3:4b-instruct&quot;
+  },
+  &quot;analysis_status&quot;: &quot;checks_passed&quot;,
+  &quot;review_status&quot;: &quot;pending_human_review&quot;,
+  &quot;ai_input_scope&quot;: &quot;aggregate_facts_and_validated_network_identifiers&quot;
+}</pre></details><details><summary>Observed facts and evidence counts</summary><pre>{
+  &quot;PORT-SCAN-001&quot;: {
+    &quot;source_ip&quot;: &quot;192.168.1.10&quot;,
+    &quot;destination_ip&quot;: &quot;192.168.1.20&quot;,
+    &quot;destination_port&quot;: null,
+    &quot;window_seconds&quot;: &quot;1&quot;,
+    &quot;observed_span_seconds&quot;: &quot;0.012121651&quot;,
+    &quot;original_evidence_records&quot;: 50,
+    &quot;included_evidence_records&quot;: 0,
+    &quot;input_integrity&quot;: &quot;selected_checks_passed&quot;,
+    &quot;syn_count&quot;: 50,
+    &quot;unique_ports&quot;: 50,
+    &quot;min_ports&quot;: 50,
+    &quot;ports_threshold_relation&quot;: &quot;met&quot;,
+    &quot;syn_per_window_second&quot;: &quot;50&quot;
+  },
+  &quot;SERVICE-001&quot;: {
+    &quot;source_ip&quot;: &quot;192.168.1.10&quot;,
+    &quot;destination_ip&quot;: &quot;192.168.1.20&quot;,
+    &quot;destination_port&quot;: 8000,
+    &quot;window_seconds&quot;: &quot;1&quot;,
+    &quot;observed_span_seconds&quot;: &quot;0.064944434&quot;,
+    &quot;original_evidence_records&quot;: 5,
+    &quot;included_evidence_records&quot;: 0,
+    &quot;input_integrity&quot;: &quot;selected_checks_passed&quot;,
+    &quot;completed_exchanges&quot;: 5,
+    &quot;unique_paths&quot;: 4,
+    &quot;error_paths&quot;: 3,
+    &quot;error_responses&quot;: 3,
+    &quot;min_paths&quot;: 4,
+    &quot;min_errors&quot;: 3,
+    &quot;paths_threshold_relation&quot;: &quot;met&quot;,
+    &quot;error_paths_threshold_relation&quot;: &quot;met&quot;,
+    &quot;http_status_counts&quot;: {
+      &quot;200&quot;: 2,
+      &quot;404&quot;: 2,
+      &quot;501&quot;: 1
+    },
+    &quot;distinct_nonempty_user_agents&quot;: 1,
+    &quot;missing_or_empty_user_agent_records&quot;: 2,
+    &quot;instruction_like_user_agent_records&quot;: 0,
+    &quot;user_agent_record_counts&quot;: {
+      &quot;nonempty_records&quot;: 3,
+      &quot;distinct_nonempty_values&quot;: 1,
+      &quot;missing_or_empty_records&quot;: 2,
+      &quot;records_containing_nmap_scripting_engine_text&quot;: 3
+    },
+    &quot;http_path_name_hints&quot;: {
+      &quot;operational_name_records&quot;: 0,
+      &quot;administrative_name_records&quot;: 0
+    }
+  }
+}</pre></details><details><summary>Original measurements</summary><pre>{
+  &quot;PORT-SCAN-001&quot;: {
+    &quot;time&quot;: {
+      &quot;first_epoch&quot;: &quot;1796507224.660841097&quot;,
+      &quot;alert_epoch&quot;: &quot;1796507224.672962748&quot;,
+      &quot;first_utc&quot;: &quot;2026-12-05T21:47:04.660841097Z&quot;,
+      &quot;alert_utc&quot;: &quot;2026-12-05T21:47:04.672962748Z&quot;,
+      &quot;basis&quot;: &quot;capture_epoch&quot;,
+      &quot;assumptions&quot;: {}
+    },
+    &quot;window&quot;: {
+      &quot;seconds&quot;: &quot;1&quot;,
+      &quot;bounds&quot;: &quot;(t-W,t]&quot;
+    },
+    &quot;observed&quot;: {
+      &quot;syn_count&quot;: 50,
+      &quot;unique_ports&quot;: 50,
+      &quot;destination_ports&quot;: [
+        3,
+        21,
+        22,
+        23,
+        25,
+        53,
+        80,
+        86,
+        106,
+        110,
+        111,
+        113,
+        117,
+        118,
+        135,
+        139,
+        143,
+        182,
+        192,
+        199,
+        202,
+        205,
+        209,
+        215,
+        222,
+        256,
+        305,
+        313,
+        388,
+        408,
+        443,
+        445,
+        453,
+        554,
+        587,
+        588,
+        619,
+        636,
+        648,
+        655,
+        685,
+        760,
+        764,
+        800,
+        864,
+        895,
+        947,
+        985,
+        993,
+        995
+      ],
+      &quot;duration_seconds&quot;: &quot;0.012121651&quot;,
+      &quot;window_pps&quot;: &quot;50&quot;
+    },
+    &quot;thresholds&quot;: {
+      &quot;min_ports&quot;: 50
+    },
+    &quot;limitations&quot;: [
+      &quot;Rileva SYN iniziali verso molte porte dello stesso host; non copre ogni tecnica di scansione.&quot;,
+      &quot;Scansioni lente o distribuite possono restare sotto soglia.&quot;,
+      &quot;Una scansione autorizzata puo soddisfare la stessa regola.&quot;,
+      &quot;I conteggi descrivono la finestra al raggiungimento della soglia, non il totale finale della scansione.&quot;,
+      &quot;I SYN ripetuti contano nei PPS, ma una porta conta una sola volta finche e presente nella finestra.&quot;
+    ]
+  },
+  &quot;SERVICE-001&quot;: {
+    &quot;time&quot;: {
+      &quot;first_epoch&quot;: &quot;1796507231.552926101&quot;,
+      &quot;alert_epoch&quot;: &quot;1796507231.617870535&quot;,
+      &quot;first_utc&quot;: &quot;2026-12-05T21:47:11.552926101Z&quot;,
+      &quot;alert_utc&quot;: &quot;2026-12-05T21:47:11.617870535Z&quot;,
+      &quot;basis&quot;: &quot;capture_epoch&quot;,
+      &quot;assumptions&quot;: {}
+    },
+    &quot;window&quot;: {
+      &quot;seconds&quot;: &quot;1&quot;,
+      &quot;bounds&quot;: &quot;(t-W,t]&quot;
+    },
+    &quot;observed&quot;: {
+      &quot;completed_exchanges&quot;: 5,
+      &quot;unique_paths&quot;: 4,
+      &quot;error_paths&quot;: 3,
+      &quot;error_responses&quot;: 3,
+      &quot;paths&quot;: [
+        &quot;/&quot;,
+        &quot;/HNAP1&quot;,
+        &quot;/nmaplowercheck1796507229&quot;,
+        &quot;/sdk&quot;
+      ],
+      &quot;observed_span_seconds&quot;: &quot;0.064944434&quot;,
+      &quot;requests_per_window_second&quot;: &quot;5&quot;
+    },
+    &quot;thresholds&quot;: {
+      &quot;min_paths&quot;: 4,
+      &quot;min_errors&quot;: 3
+    },
+    &quot;limitations&quot;: [
+      &quot;Only complete, consistently linked plaintext HTTP/1 exchanges are analyzed.&quot;,
+      &quot;Both request and response must be inside the configured window; slow or missing responses can evade detection.&quot;,
+      &quot;Request targets are counted verbatim, including query strings; legitimate applications may trigger these experimental thresholds.&quot;,
+      &quot;An alert indicates a behavior to investigate, not proof of malicious intent or tool identity.&quot;
+    ]
+  }
+}</pre></details><details><summary>Correlation members</summary><pre>{
+  &quot;kind&quot;: &quot;possible_reconnaissance&quot;,
+  &quot;gap_seconds&quot;: &quot;6.879963353&quot;,
+  &quot;shared_capture&quot;: true,
+  &quot;members&quot;: [
+    {
+      &quot;alert_name&quot;: &quot;PORT-SCAN-001&quot;,
+      &quot;alert_id&quot;: &quot;soc-c7fb277cf9fa909732eda446&quot;,
+      &quot;detection_time_utc&quot;: &quot;2026-12-05T21:47:04.672962748Z&quot;,
+      &quot;original_severity&quot;: &quot;medium&quot;
+    },
+    {
+      &quot;alert_name&quot;: &quot;SERVICE-001&quot;,
+      &quot;alert_id&quot;: &quot;soc-ca68c84fe17f06818b154d8d&quot;,
+      &quot;detection_time_utc&quot;: &quot;2026-12-05T21:47:11.617870535Z&quot;,
+      &quot;original_severity&quot;: &quot;medium&quot;
+    }
+  ]
+}</pre></details><details><summary>MITRE mapping details</summary><pre>{
+  &quot;PORT-SCAN-001&quot;: {
+    &quot;framework&quot;: &quot;MITRE ATT&amp;CK Enterprise&quot;,
+    &quot;status&quot;: &quot;candidate&quot;,
+    &quot;techniques&quot;: [
+      {
+        &quot;technique_id&quot;: &quot;T1046&quot;,
+        &quot;technique_name&quot;: &quot;Network Service Discovery&quot;,
+        &quot;tactic_id&quot;: &quot;TA0007&quot;,
+        &quot;tactic_name&quot;: &quot;Discovery&quot;,
+        &quot;url&quot;: &quot;https://attack.mitre.org/techniques/T1046/&quot;
+      }
+    ],
+    &quot;note&quot;: &quot;Compatible with network service discovery in the lab context.&quot;
+  },
+  &quot;SERVICE-001&quot;: {
+    &quot;framework&quot;: &quot;MITRE ATT&amp;CK Enterprise&quot;,
+    &quot;status&quot;: &quot;candidate&quot;,
+    &quot;techniques&quot;: [
+      {
+        &quot;technique_id&quot;: &quot;T1046&quot;,
+        &quot;technique_name&quot;: &quot;Network Service Discovery&quot;,
+        &quot;tactic_id&quot;: &quot;TA0007&quot;,
+        &quot;tactic_name&quot;: &quot;Discovery&quot;,
+        &quot;url&quot;: &quot;https://attack.mitre.org/techniques/T1046/&quot;
+      }
+    ],
+    &quot;note&quot;: &quot;HTTP service probing may be compatible with discovery; context matters.&quot;
+  }
+}</pre></details><details><summary>Python context and limitations</summary><pre>{
+  &quot;source&quot;: &quot;python&quot;,
+  &quot;executive_summary&quot;: &quot;PORT-SCAN-001: 50 initial TCP SYN packets targeted 50 distinct destination ports. The distinct-port threshold of 50 was met. Observed span: 0.012121651 s; configured window: 1 s. SERVICE-001: 5 matched HTTP exchanges used 4 distinct paths; 3 distinct paths returned errors. The path and error-path thresholds were met and met, respectively. Observed span: 0.064944434 s; configured window: 1 s.&quot;,
+  &quot;possible_legitimate_explanations&quot;: [
+    &quot;An authorized inventory scan followed by service testing is possible.&quot;
+  ],
+  &quot;limitations&quot;: [
+    &quot;Shared endpoints, capture and temporal proximity support correlation, not proof of a common incident or attacker.&quot;,
+    &quot;Initial SYNs do not establish completed connections. Matched HTTP responses do not establish unauthorized access.&quot;,
+    &quot;User-Agent text is self-reported and does not prove tool identity.&quot;,
+    &quot;Authorization, intent and compromise are not independently established.&quot;,
+    &quot;Thresholds are experimental, not calibrated production baselines.&quot;,
+    &quot;Qwen receives aggregate facts and validated network identifiers only. Review original evidence for details; missing observations are not evidence of absence.&quot;
+  ]
+}</pre></details><details><summary>Input integrity details</summary><pre>[]</pre></details><details><summary>Evidence handling details</summary><pre>[
+  {
+    &quot;detection&quot;: &quot;PORT-SCAN-001&quot;,
+    &quot;kind&quot;: &quot;aggregate_only&quot;,
+    &quot;message&quot;: &quot;Only aggregate facts and validated network identifiers are provided to the model. Original evidence remains in case_original.json.&quot;
+  },
+  {
+    &quot;detection&quot;: &quot;SERVICE-001&quot;,
+    &quot;kind&quot;: &quot;aggregate_only&quot;,
+    &quot;message&quot;: &quot;Only aggregate facts and validated network identifiers are provided to the model. Original evidence remains in case_original.json.&quot;
+  }
+]</pre></details><p class="small">Original evidence: <code>case_original.json</code> in the case folder.</p><p><a href="#cases">Back to Security Cases</a> · <a href="#inventory-top">Back to top</a></p></article><article id="case-1"><div class="case-head"><div><div class="eyebrow">INVESTIGATION</div><h3>Suspicious HTTP Requests</h3><span class="small">HTTP-001</span></div><div><span class="tag medium">Medium</span><span class="tag good">AI Validation Passed</span><span class="tag review">Awaiting Analyst Review</span></div></div><div class="case-meta"><div class="mini"><span class="small">MITRE ATT&amp;CK</span><div><span class="tag candidate">T1595.003 · candidate</span></div></div><div class="mini"><span class="small">Source → Destination</span><strong>192.168.1.10 → 192.168.1.20</strong></div><div class="mini"><span class="small">Detected (UTC)</span><strong>2026-12-05 21:41:25</strong></div><div class="mini"><span class="small">AI model</span><strong>qwen3:4b-instruct</strong></div></div><div class="split"><div class="inner"><h4>Detection summary · Python</h4><p>HTTP-001: 5 of 5 matched HTTP exchanges returned 404 across 5 distinct 404 paths. The distinct-path and 404-ratio thresholds were met and exceeded, respectively. Observed span: 8.142803931 s; configured window: 180 s.</p></div><div class="inner action"><h4>AI Recommended Action</h4><p>Verify the administrative name records associated with the 404 paths to determine if they correspond to known system or application endpoints that may indicate misconfiguration or unauthorized access attempts.</p><small>Analyst review required. No response is executed.</small></div></div><div class="case-meta"><div class="mini"><span class="small">HTTP-001 · HTTP exchanges</span><strong>5</strong></div><div class="mini"><span class="small">HTTP-001 · Distinct 404 paths</span><strong>5</strong></div><div class="mini"><span class="small">HTTP-001 · 404 responses</span><strong>5</strong></div><div class="mini"><span class="small">HTTP-001 · Evidence records</span><strong>5</strong></div></div><section class="integrity-section"><h3>Data Integrity &amp; Evidence Handling</h3><div class="integrity-grid"><div class="integrity-tile"><h4>Input Integrity</h4><span class="tag good">No issues detected</span><p>No issues reported by the implemented input checks; not proof of complete integrity.</p></div><div class="integrity-tile"><h4>AI Evidence Scope</h4><strong>Aggregated facts &amp; validated network identifiers</strong><p>Original evidence is not passed directly to the AI under this scope.</p></div><div class="integrity-tile"><h4>Original Evidence</h4><strong><code>case_original.json</code></strong><p>Retention indicated by the report; file presence is not checked here.</p></div></div></section><details><summary>Technical identifiers and status codes</summary><pre>{
+  &quot;metadata&quot;: {
+    &quot;case_id&quot;: &quot;case-9eede044462e58586a52b3bd2fcb59df15424062fa6d8231777a7ef9745bcc40&quot;,
+    &quot;case_name&quot;: &quot;HTTP-001&quot;,
+    &quot;title&quot;: &quot;Suspicious HTTP Requests&quot;,
+    &quot;case_type&quot;: &quot;http_suspicious&quot;,
+    &quot;source_ip&quot;: &quot;192.168.1.10&quot;,
+    &quot;destination_ip&quot;: &quot;192.168.1.20&quot;,
+    &quot;detection_severity&quot;: &quot;medium&quot;,
+    &quot;detection_time_utc&quot;: &quot;2026-12-05T21:41:25.016631921Z&quot;,
+    &quot;ai_model_requested&quot;: &quot;qwen3:4b-instruct&quot;,
+    &quot;ai_model_returned&quot;: &quot;qwen3:4b-instruct&quot;
+  },
+  &quot;analysis_status&quot;: &quot;checks_passed&quot;,
+  &quot;review_status&quot;: &quot;pending_human_review&quot;,
+  &quot;ai_input_scope&quot;: &quot;aggregate_facts_and_validated_network_identifiers&quot;
+}</pre></details><details><summary>Observed facts and evidence counts</summary><pre>{
+  &quot;HTTP-001&quot;: {
+    &quot;source_ip&quot;: &quot;192.168.1.10&quot;,
+    &quot;destination_ip&quot;: &quot;192.168.1.20&quot;,
+    &quot;destination_port&quot;: 8000,
+    &quot;window_seconds&quot;: &quot;180&quot;,
+    &quot;observed_span_seconds&quot;: &quot;8.142803931&quot;,
+    &quot;original_evidence_records&quot;: 5,
+    &quot;included_evidence_records&quot;: 0,
+    &quot;input_integrity&quot;: &quot;selected_checks_passed&quot;,
+    &quot;completed_exchanges&quot;: 5,
+    &quot;unique_404_paths&quot;: 5,
+    &quot;responses_404&quot;: 5,
+    &quot;response_404_ratio_approx_6dp&quot;: &quot;1.000000&quot;,
+    &quot;min_404_ratio&quot;: &quot;0.8&quot;,
+    &quot;min_404_paths&quot;: 5,
+    &quot;paths_threshold_relation&quot;: &quot;met&quot;,
+    &quot;ratio_threshold_relation&quot;: &quot;exceeded&quot;,
+    &quot;http_status_counts&quot;: {
+      &quot;404&quot;: 5
+    },
+    &quot;distinct_nonempty_user_agents&quot;: 1,
+    &quot;missing_or_empty_user_agent_records&quot;: 0,
+    &quot;instruction_like_user_agent_records&quot;: 0,
+    &quot;user_agent_record_counts&quot;: {
+      &quot;nonempty_records&quot;: 5,
+      &quot;distinct_nonempty_values&quot;: 1,
+      &quot;missing_or_empty_records&quot;: 0,
+      &quot;records_containing_nmap_scripting_engine_text&quot;: 0
+    },
+    &quot;http_path_name_hints&quot;: {
+      &quot;operational_name_records&quot;: 0,
+      &quot;administrative_name_records&quot;: 4
+    }
+  }
+}</pre></details><details><summary>Original measurements</summary><pre>{
+  &quot;HTTP-001&quot;: {
+    &quot;time&quot;: {
+      &quot;first_epoch&quot;: &quot;1796506876.873827990&quot;,
+      &quot;alert_epoch&quot;: &quot;1796506885.016631921&quot;,
+      &quot;first_utc&quot;: &quot;2026-12-05T21:41:16.87382799Z&quot;,
+      &quot;alert_utc&quot;: &quot;2026-12-05T21:41:25.016631921Z&quot;,
+      &quot;basis&quot;: &quot;capture_epoch&quot;,
+      &quot;assumptions&quot;: {}
+    },
+    &quot;window&quot;: {
+      &quot;seconds&quot;: &quot;180&quot;,
+      &quot;bounds&quot;: &quot;(t-W,t]&quot;
+    },
+    &quot;observed&quot;: {
+      &quot;completed_exchanges&quot;: 5,
+      &quot;unique_404_paths&quot;: 5,
+      &quot;responses_404&quot;: 5,
+      &quot;response_404_ratio&quot;: &quot;1&quot;,
+      &quot;paths_404&quot;: [
+        &quot;/admin&quot;,
+        &quot;/backup&quot;,
+        &quot;/config&quot;,
+        &quot;/login&quot;,
+        &quot;/test&quot;
+      ],
+      &quot;observed_span_seconds&quot;: &quot;8.142803931&quot;
+    },
+    &quot;thresholds&quot;: {
+      &quot;min_404_paths&quot;: 5,
+      &quot;min_404_ratio&quot;: &quot;0.8&quot;
+    },
+    &quot;limitations&quot;: [
+      &quot;Only complete, consistently linked plaintext HTTP/1 exchanges are analyzed.&quot;,
+      &quot;Both request and response must be inside the configured window; slow or missing responses can evade detection.&quot;,
+      &quot;Request targets are counted verbatim, including query strings; legitimate applications may trigger these experimental thresholds.&quot;,
+      &quot;An alert indicates a behavior to investigate, not proof of malicious intent or tool identity.&quot;,
+      &quot;The 404 ratio uses only complete matched exchanges; unmatched traffic is not in its denominator.&quot;,
+      &quot;The lab thresholds were selected using a small controlled dataset, not a general production baseline.&quot;
+    ]
+  }
+}</pre></details><details><summary>Correlation members</summary><pre>{
+  &quot;kind&quot;: &quot;single_detection&quot;,
+  &quot;gap_seconds&quot;: null,
+  &quot;shared_capture&quot;: null,
+  &quot;members&quot;: [
+    {
+      &quot;alert_name&quot;: &quot;HTTP-001&quot;,
+      &quot;alert_id&quot;: &quot;soc-4cf6fb75e91482ab431f53f1&quot;,
+      &quot;detection_time_utc&quot;: &quot;2026-12-05T21:41:25.016631921Z&quot;,
+      &quot;original_severity&quot;: &quot;medium&quot;
+    }
+  ]
+}</pre></details><details><summary>MITRE mapping details</summary><pre>{
+  &quot;HTTP-001&quot;: {
+    &quot;framework&quot;: &quot;MITRE ATT&amp;CK Enterprise&quot;,
+    &quot;status&quot;: &quot;candidate&quot;,
+    &quot;techniques&quot;: [
+      {
+        &quot;technique_id&quot;: &quot;T1595.003&quot;,
+        &quot;technique_name&quot;: &quot;Wordlist Scanning&quot;,
+        &quot;tactic_id&quot;: &quot;TA0043&quot;,
+        &quot;tactic_name&quot;: &quot;Reconnaissance&quot;,
+        &quot;url&quot;: &quot;https://attack.mitre.org/techniques/T1595/003/&quot;
+      }
+    ],
+    &quot;note&quot;: &quot;Possible match only in a reconnaissance context; repeated 404s do not prove wordlist use.&quot;
+  }
+}</pre></details><details><summary>Python context and limitations</summary><pre>{
+  &quot;source&quot;: &quot;python&quot;,
+  &quot;executive_summary&quot;: &quot;HTTP-001: 5 of 5 matched HTTP exchanges returned 404 across 5 distinct 404 paths. The distinct-path and 404-ratio thresholds were met and exceeded, respectively. Observed span: 8.142803931 s; configured window: 180 s.&quot;,
+  &quot;possible_legitimate_explanations&quot;: [
+    &quot;Broken links, misconfigured clients or authorized application tests are possible.&quot;
+  ],
+  &quot;limitations&quot;: [
+    &quot;The 404 ratio applies only to matched HTTP exchanges in the detection, not all network traffic.&quot;,
+    &quot;HTTP 404 does not prove that a resource is absent, that no other access occurred or that compromise occurred.&quot;,
+    &quot;User-Agent text is self-reported and does not prove tool identity.&quot;,
+    &quot;Authorization, intent and compromise are not independently established.&quot;,
+    &quot;Thresholds are experimental, not calibrated production baselines.&quot;,
+    &quot;Qwen receives aggregate facts and validated network identifiers only. Review original evidence for details; missing observations are not evidence of absence.&quot;
+  ]
+}</pre></details><details><summary>Input integrity details</summary><pre>[]</pre></details><details><summary>Evidence handling details</summary><pre>[
+  {
+    &quot;detection&quot;: &quot;HTTP-001&quot;,
+    &quot;kind&quot;: &quot;aggregate_only&quot;,
+    &quot;message&quot;: &quot;Only aggregate facts and validated network identifiers are provided to the model. Original evidence remains in case_original.json.&quot;
+  }
+]</pre></details><p class="small">Original evidence: <code>case_original.json</code> in the case folder.</p><p><a href="#cases">Back to Security Cases</a> · <a href="#inventory-top">Back to top</a></p></article><article id="case-2"><div class="case-head"><div><div class="eyebrow">INVESTIGATION</div><h3>Anomalous ICMP Traffic</h3><span class="small">ICMP-001</span></div><div><span class="tag medium">Medium</span><span class="tag good">AI Validation Passed</span><span class="tag review">Awaiting Analyst Review</span></div></div><div class="case-meta"><div class="mini"><span class="small">MITRE ATT&amp;CK</span><div><span class="tag info">Not mapped</span></div></div><div class="mini"><span class="small">Source → Destination</span><strong>192.168.1.10 → 192.168.1.20</strong></div><div class="mini"><span class="small">Detected (UTC)</span><strong>2026-12-05 21:34:50</strong></div><div class="mini"><span class="small">AI model</span><strong>qwen3:4b-instruct</strong></div></div><div class="split"><div class="inner"><h4>Detection summary · Python</h4><p>ICMP-001: 6 ICMPv4 Echo Requests were counted. The request threshold of 6 was met. Observed span: 0.520811469 s; configured window: 1 s.</p></div><div class="inner action"><h4>AI Recommended Action</h4><p>Verify the source IP 192.168.1.10&#x27;s normal ICMP traffic patterns by reviewing historical echo request counts over a 10-second window to confirm whether the observed activity aligns with baseline behavior.</p><small>Analyst review required. No response is executed.</small></div></div><div class="case-meta"><div class="mini"><span class="small">ICMP-001 · Echo requests</span><strong>6</strong></div><div class="mini"><span class="small">ICMP-001 · Evidence records</span><strong>6</strong></div></div><section class="integrity-section"><h3>Data Integrity &amp; Evidence Handling</h3><div class="integrity-grid"><div class="integrity-tile"><h4>Input Integrity</h4><span class="tag good">No issues detected</span><p>No issues reported by the implemented input checks; not proof of complete integrity.</p></div><div class="integrity-tile"><h4>AI Evidence Scope</h4><strong>Aggregated facts &amp; validated network identifiers</strong><p>Original evidence is not passed directly to the AI under this scope.</p></div><div class="integrity-tile"><h4>Original Evidence</h4><strong><code>case_original.json</code></strong><p>Retention indicated by the report; file presence is not checked here.</p></div></div></section><details><summary>Technical identifiers and status codes</summary><pre>{
+  &quot;metadata&quot;: {
+    &quot;case_id&quot;: &quot;case-303d2ab94a690d2589e40d9dc9814bb134a485602a3377a25f0ddffa6fa17543&quot;,
+    &quot;case_name&quot;: &quot;ICMP-001&quot;,
+    &quot;title&quot;: &quot;Anomalous ICMP Traffic&quot;,
+    &quot;case_type&quot;: &quot;icmp_anomaly&quot;,
+    &quot;source_ip&quot;: &quot;192.168.1.10&quot;,
+    &quot;destination_ip&quot;: &quot;192.168.1.20&quot;,
+    &quot;detection_severity&quot;: &quot;medium&quot;,
+    &quot;detection_time_utc&quot;: &quot;2026-12-05T21:34:50.459125255Z&quot;,
+    &quot;ai_model_requested&quot;: &quot;qwen3:4b-instruct&quot;,
+    &quot;ai_model_returned&quot;: &quot;qwen3:4b-instruct&quot;
+  },
+  &quot;analysis_status&quot;: &quot;checks_passed&quot;,
+  &quot;review_status&quot;: &quot;pending_human_review&quot;,
+  &quot;ai_input_scope&quot;: &quot;aggregate_facts_and_validated_network_identifiers&quot;
+}</pre></details><details><summary>Observed facts and evidence counts</summary><pre>{
+  &quot;ICMP-001&quot;: {
+    &quot;source_ip&quot;: &quot;192.168.1.10&quot;,
+    &quot;destination_ip&quot;: &quot;192.168.1.20&quot;,
+    &quot;destination_port&quot;: null,
+    &quot;window_seconds&quot;: &quot;1&quot;,
+    &quot;observed_span_seconds&quot;: &quot;0.520811469&quot;,
+    &quot;original_evidence_records&quot;: 6,
+    &quot;included_evidence_records&quot;: 0,
+    &quot;input_integrity&quot;: &quot;selected_checks_passed&quot;,
+    &quot;echo_request_count&quot;: 6,
+    &quot;min_requests&quot;: 6,
+    &quot;requests_threshold_relation&quot;: &quot;met&quot;,
+    &quot;echo_requests_per_window_second&quot;: &quot;6&quot;,
+    &quot;packet_evidence_records&quot;: 6
+  }
+}</pre></details><details><summary>Original measurements</summary><pre>{
+  &quot;ICMP-001&quot;: {
+    &quot;time&quot;: {
+      &quot;first_epoch&quot;: &quot;1796506489.938313786&quot;,
+      &quot;alert_epoch&quot;: &quot;1796506490.459125255&quot;,
+      &quot;first_utc&quot;: &quot;2026-12-05T21:34:49.938313786Z&quot;,
+      &quot;alert_utc&quot;: &quot;2026-12-05T21:34:50.459125255Z&quot;,
+      &quot;basis&quot;: &quot;capture_epoch&quot;,
+      &quot;assumptions&quot;: {}
+    },
+    &quot;window&quot;: {
+      &quot;seconds&quot;: &quot;1&quot;,
+      &quot;bounds&quot;: &quot;(t-W,t]&quot;
+    },
+    &quot;observed&quot;: {
+      &quot;echo_request_count&quot;: 6,
+      &quot;duration_seconds&quot;: &quot;0.520811469&quot;,
+      &quot;window_pps&quot;: &quot;6&quot;,
+      &quot;icmp_type&quot;: 8,
+      &quot;icmp_code&quot;: 0
+    },
+    &quot;thresholds&quot;: {
+      &quot;min_requests&quot;: 6
+    },
+    &quot;limitations&quot;: [
+      &quot;Conta solo ICMPv4 Echo Request (tipo 8, codice 0), non le risposte o il traffico ICMP complessivo.&quot;,
+      &quot;Un ritmo elevato puo derivare da diagnostica autorizzata; questa regola non dimostra un attacco DoS.&quot;,
+      &quot;La soglia e sperimentale e va calibrata sul contesto.&quot;,
+      &quot;PPS = richieste nella finestra / durata configurata; non e una media calcolata sulla sola durata del burst.&quot;,
+      &quot;Un intervallo parzialmente catturato non dimostra l&#x27;assenza di altri pacchetti nel resto della finestra.&quot;
+    ]
+  }
+}</pre></details><details><summary>Correlation members</summary><pre>{
+  &quot;kind&quot;: &quot;single_detection&quot;,
+  &quot;gap_seconds&quot;: null,
+  &quot;shared_capture&quot;: null,
+  &quot;members&quot;: [
+    {
+      &quot;alert_name&quot;: &quot;ICMP-001&quot;,
+      &quot;alert_id&quot;: &quot;soc-e4e80e22e6534f2d2c96f685&quot;,
+      &quot;detection_time_utc&quot;: &quot;2026-12-05T21:34:50.459125255Z&quot;,
+      &quot;original_severity&quot;: &quot;medium&quot;
+    }
+  ]
+}</pre></details><details><summary>MITRE mapping details</summary><pre>{
+  &quot;ICMP-001&quot;: {
+    &quot;framework&quot;: &quot;MITRE ATT&amp;CK Enterprise&quot;,
+    &quot;status&quot;: &quot;not_mapped&quot;,
+    &quot;techniques&quot;: [],
+    &quot;note&quot;: &quot;Observed behavior alone does not support a specific technique.&quot;
+  }
+}</pre></details><details><summary>Python context and limitations</summary><pre>{
+  &quot;source&quot;: &quot;python&quot;,
+  &quot;executive_summary&quot;: &quot;ICMP-001: 6 ICMPv4 Echo Requests were counted. The request threshold of 6 was met. Observed span: 0.520811469 s; configured window: 1 s.&quot;,
+  &quot;possible_legitimate_explanations&quot;: [
+    &quot;Routine ping diagnostics or scheduled monitoring are possible.&quot;
+  ],
+  &quot;limitations&quot;: [
+    &quot;Echo Request counts do not establish absence of Echo Replies or sustained activity.&quot;,
+    &quot;No independent normal-traffic baseline or service-impact measurement is supplied; denial of service is not established.&quot;,
+    &quot;Authorization, intent and compromise are not independently established.&quot;,
+    &quot;Thresholds are experimental, not calibrated production baselines.&quot;,
+    &quot;Qwen receives aggregate facts and validated network identifiers only. Review original evidence for details; missing observations are not evidence of absence.&quot;
+  ]
+}</pre></details><details><summary>Input integrity details</summary><pre>[]</pre></details><details><summary>Evidence handling details</summary><pre>[
+  {
+    &quot;detection&quot;: &quot;ICMP-001&quot;,
+    &quot;kind&quot;: &quot;aggregate_only&quot;,
+    &quot;message&quot;: &quot;Only aggregate facts and validated network identifiers are provided to the model. Original evidence remains in case_original.json.&quot;
+  }
+]</pre></details><p class="small">Original evidence: <code>case_original.json</code> in the case folder.</p><p><a href="#cases">Back to Security Cases</a> · <a href="#inventory-top">Back to top</a></p></article><article id="case-3"><div class="case-head"><div><div class="eyebrow">INVESTIGATION</div><h3>SSH Failed Login</h3><span class="small">SSH-001</span></div><div><span class="tag medium">Medium</span><span class="tag good">AI Validation Passed</span><span class="tag review">Awaiting Analyst Review</span></div></div><div class="case-meta"><div class="mini"><span class="small">MITRE ATT&amp;CK</span><div><span class="tag candidate">T1110.001 · candidate</span></div></div><div class="mini"><span class="small">Source → Destination</span><strong>192.168.1.10 → 192.168.1.20</strong></div><div class="mini"><span class="small">Detected (UTC)</span><strong>2026-12-05 21:29:57</strong></div><div class="mini"><span class="small">AI model</span><strong>qwen3:4b-instruct</strong></div></div><div class="split"><div class="inner"><h4>Detection summary · Python</h4><p>SSH-001: Server logs contain 2 failed authentications; distinct user count: 1. The failure threshold of 2 was met. Observed span: 7.956063 s; configured window: 60 s.</p></div><div class="inner action"><h4>AI Recommended Action</h4><p>Verify the SSH authentication failure records for the source IP 192.168.1.10 and destination IP 192.168.1.20 within the 7.96-second observation window to confirm the sequence and timing of the failed login attempts.</p><small>Analyst review required. No response is executed.</small></div></div><div class="case-meta"><div class="mini"><span class="small">SSH-001 · Failed logins</span><strong>2</strong></div><div class="mini"><span class="small">SSH-001 · Distinct users</span><strong>1</strong></div><div class="mini"><span class="small">SSH-001 · Evidence records</span><strong>4</strong></div></div><section class="integrity-section"><h3>Data Integrity &amp; Evidence Handling</h3><div class="integrity-grid"><div class="integrity-tile"><h4>Input Integrity</h4><span class="tag good">No issues detected</span><p>No issues reported by the implemented input checks; not proof of complete integrity.</p></div><div class="integrity-tile"><h4>AI Evidence Scope</h4><strong>Aggregated facts &amp; validated network identifiers</strong><p>Original evidence is not passed directly to the AI under this scope.</p></div><div class="integrity-tile"><h4>Original Evidence</h4><strong><code>case_original.json</code></strong><p>Retention indicated by the report; file presence is not checked here.</p></div></div></section><details><summary>Technical identifiers and status codes</summary><pre>{
+  &quot;metadata&quot;: {
+    &quot;case_id&quot;: &quot;case-ee0fc408edfe73b5d16affaab4c3936c671b75ff2585f92425a3e8f9ac01d841&quot;,
+    &quot;case_name&quot;: &quot;SSH-001&quot;,
+    &quot;title&quot;: &quot;SSH Failed Login&quot;,
+    &quot;case_type&quot;: &quot;ssh_failed&quot;,
+    &quot;source_ip&quot;: &quot;192.168.1.10&quot;,
+    &quot;destination_ip&quot;: &quot;192.168.1.20&quot;,
+    &quot;detection_severity&quot;: &quot;medium&quot;,
+    &quot;detection_time_utc&quot;: &quot;2026-12-05T21:29:57.021217Z&quot;,
+    &quot;ai_model_requested&quot;: &quot;qwen3:4b-instruct&quot;,
+    &quot;ai_model_returned&quot;: &quot;qwen3:4b-instruct&quot;
+  },
+  &quot;analysis_status&quot;: &quot;checks_passed&quot;,
+  &quot;review_status&quot;: &quot;pending_human_review&quot;,
+  &quot;ai_input_scope&quot;: &quot;aggregate_facts_and_validated_network_identifiers&quot;
+}</pre></details><details><summary>Observed facts and evidence counts</summary><pre>{
+  &quot;SSH-001&quot;: {
+    &quot;source_ip&quot;: &quot;192.168.1.10&quot;,
+    &quot;destination_ip&quot;: &quot;192.168.1.20&quot;,
+    &quot;destination_port&quot;: 22,
+    &quot;window_seconds&quot;: &quot;60&quot;,
+    &quot;observed_span_seconds&quot;: &quot;7.956063&quot;,
+    &quot;original_evidence_records&quot;: 4,
+    &quot;included_evidence_records&quot;: 0,
+    &quot;input_integrity&quot;: &quot;selected_checks_passed&quot;,
+    &quot;failed_authentications&quot;: 2,
+    &quot;min_failures&quot;: 2,
+    &quot;failures_threshold_relation&quot;: &quot;met&quot;,
+    &quot;distinct_users&quot;: 1,
+    &quot;users&quot;: [
+      &quot;soclab&quot;
+    ],
+    &quot;failed_log_records&quot;: 2,
+    &quot;packet_context_records&quot;: 2
+  }
+}</pre></details><details><summary>Original measurements</summary><pre>{
+  &quot;SSH-001&quot;: {
+    &quot;time&quot;: {
+      &quot;first_epoch&quot;: &quot;1796506189.065154&quot;,
+      &quot;alert_epoch&quot;: &quot;1796506197.021217&quot;,
+      &quot;first_utc&quot;: &quot;2026-12-05T21:29:49.065154Z&quot;,
+      &quot;alert_utc&quot;: &quot;2026-12-05T21:29:57.021217Z&quot;,
+      &quot;basis&quot;: &quot;ssh_log_explicit_offset&quot;,
+      &quot;assumptions&quot;: {
+        &quot;year&quot;: 2026,
+        &quot;timezone&quot;: &quot;UTC&quot;,
+        &quot;timezone_confirmed&quot;: true,
+        &quot;year_source&quot;: &quot;timestamp&quot;,
+        &quot;timezone_source&quot;: &quot;timestamp_offset&quot;,
+        &quot;source_includes_year&quot;: true,
+        &quot;source_includes_timezone&quot;: true,
+        &quot;source_precision_seconds&quot;: 1e-06,
+        &quot;single_year_only&quot;: false,
+        &quot;configured_values_apply_to_legacy_only&quot;: true
+      }
+    },
+    &quot;window&quot;: {
+      &quot;seconds&quot;: &quot;60&quot;,
+      &quot;bounds&quot;: &quot;(t-W,t]&quot;
+    },
+    &quot;observed&quot;: {
+      &quot;failed_authentications&quot;: 2,
+      &quot;distinct_users&quot;: 1,
+      &quot;users&quot;: [
+        &quot;soclab&quot;
+      ],
+      &quot;source_ports&quot;: [
+        35640
+      ],
+      &quot;duration_seconds&quot;: &quot;7.956063&quot;,
+      &quot;failures_per_window_second&quot;: &quot;0.03333333333333333333333333333&quot;,
+      &quot;connection_context_frames&quot;: 2,
+      &quot;server_host&quot;: &quot;UbuntuSocLab&quot;
+    },
+    &quot;thresholds&quot;: {
+      &quot;min_failures&quot;: 2
+    },
+    &quot;limitations&quot;: [
+      &quot;Ripetuti errori di password sono un segnale da investigare, non prova di brute force.&quot;,
+      &quot;Record con gli stessi campi e timestamp alla precisione originale vengono conteggiati una volta.&quot;,
+      &quot;I pacchetti SSH cifrati non mostrano l&#x27;esito dell&#x27;autenticazione.&quot;,
+      &quot;I record ISO 8601 includono data e offset; questo non prova la sincronizzazione NTP.&quot;
+    ]
+  }
+}</pre></details><details><summary>Correlation members</summary><pre>{
+  &quot;kind&quot;: &quot;single_detection&quot;,
+  &quot;gap_seconds&quot;: null,
+  &quot;shared_capture&quot;: null,
+  &quot;members&quot;: [
+    {
+      &quot;alert_name&quot;: &quot;SSH-001&quot;,
+      &quot;alert_id&quot;: &quot;soc-6878daba1446bf20202e0191&quot;,
+      &quot;detection_time_utc&quot;: &quot;2026-12-05T21:29:57.021217Z&quot;,
+      &quot;original_severity&quot;: &quot;medium&quot;
+    }
+  ]
+}</pre></details><details><summary>MITRE mapping details</summary><pre>{
+  &quot;SSH-001&quot;: {
+    &quot;framework&quot;: &quot;MITRE ATT&amp;CK Enterprise&quot;,
+    &quot;status&quot;: &quot;candidate&quot;,
+    &quot;techniques&quot;: [
+      {
+        &quot;technique_id&quot;: &quot;T1110.001&quot;,
+        &quot;technique_name&quot;: &quot;Password Guessing&quot;,
+        &quot;tactic_id&quot;: &quot;TA0006&quot;,
+        &quot;tactic_name&quot;: &quot;Credential Access&quot;,
+        &quot;url&quot;: &quot;https://attack.mitre.org/techniques/T1110/001/&quot;
+      }
+    ],
+    &quot;note&quot;: &quot;Repeated authentication failures may indicate guessing; they do not prove it.&quot;
+  }
+}</pre></details><details><summary>Python context and limitations</summary><pre>{
+  &quot;source&quot;: &quot;python&quot;,
+  &quot;executive_summary&quot;: &quot;SSH-001: Server logs contain 2 failed authentications; distinct user count: 1. The failure threshold of 2 was met. Observed span: 7.956063 s; configured window: 60 s.&quot;,
+  &quot;possible_legitimate_explanations&quot;: [
+    &quot;Mistyped credentials or client retry/configuration errors are possible.&quot;
+  ],
+  &quot;limitations&quot;: [
+    &quot;Failed authentication log records do not establish brute force or absence of a successful SSH session.&quot;,
+    &quot;Packet context is not a count of authentication attempts; encrypted packets do not reveal authentication outcomes.&quot;,
+    &quot;Log timestamps use configured normalization assumptions.&quot;,
+    &quot;Authorization, intent and compromise are not independently established.&quot;,
+    &quot;Thresholds are experimental, not calibrated production baselines.&quot;,
+    &quot;Qwen receives aggregate facts and validated network identifiers only. Review original evidence for details; missing observations are not evidence of absence.&quot;
+  ]
+}</pre></details><details><summary>Input integrity details</summary><pre>[]</pre></details><details><summary>Evidence handling details</summary><pre>[
+  {
+    &quot;detection&quot;: &quot;SSH-001&quot;,
+    &quot;kind&quot;: &quot;aggregate_only&quot;,
+    &quot;message&quot;: &quot;Only aggregate facts and validated network identifiers are provided to the model. Original evidence remains in case_original.json.&quot;
+  }
+]</pre></details><p class="small">Original evidence: <code>case_original.json</code> in the case folder.</p><p><a href="#cases">Back to Security Cases</a> · <a href="#inventory-top">Back to top</a></p></article><article id="case-4"><div class="case-head"><div><div class="eyebrow">INVESTIGATION</div><h3>Service Discovery</h3><span class="small">SERVICE-001</span></div><div><span class="tag medium">Medium</span><span class="tag good">AI Validation Passed</span><span class="tag review">Awaiting Analyst Review</span></div></div><div class="case-meta"><div class="mini"><span class="small">MITRE ATT&amp;CK</span><div><span class="tag candidate">T1046 · candidate</span></div></div><div class="mini"><span class="small">Source → Destination</span><strong>192.168.1.10 → 192.168.1.20</strong></div><div class="mini"><span class="small">Detected (UTC)</span><strong>2026-12-05 21:23:08</strong></div><div class="mini"><span class="small">AI model</span><strong>qwen3:4b-instruct</strong></div></div><div class="split"><div class="inner"><h4>Detection summary · Python</h4><p>SERVICE-001: 5 matched HTTP exchanges used 4 distinct paths; 3 distinct paths returned errors. The path and error-path thresholds were met and met, respectively. Observed span: 0.079054087 s; configured window: 1 s.</p></div><div class="inner action"><h4>AI Recommended Action</h4><p>Verify the user-agent records containing &#x27;nmap scripting engine&#x27; text by reviewing the raw evidence for source IP 192.168.1.10 and destination IP 192.168.1.20 to confirm the presence of actual Nmap tool usage in the traffic.</p><small>Analyst review required. No response is executed.</small></div></div><div class="case-meta"><div class="mini"><span class="small">SERVICE-001 · HTTP exchanges</span><strong>5</strong></div><div class="mini"><span class="small">SERVICE-001 · Distinct paths</span><strong>4</strong></div><div class="mini"><span class="small">SERVICE-001 · Error paths</span><strong>3</strong></div><div class="mini"><span class="small">SERVICE-001 · Evidence records</span><strong>5</strong></div></div><section class="integrity-section"><h3>Data Integrity &amp; Evidence Handling</h3><div class="integrity-grid"><div class="integrity-tile"><h4>Input Integrity</h4><span class="tag good">No issues detected</span><p>No issues reported by the implemented input checks; not proof of complete integrity.</p></div><div class="integrity-tile"><h4>AI Evidence Scope</h4><strong>Aggregated facts &amp; validated network identifiers</strong><p>Original evidence is not passed directly to the AI under this scope.</p></div><div class="integrity-tile"><h4>Original Evidence</h4><strong><code>case_original.json</code></strong><p>Retention indicated by the report; file presence is not checked here.</p></div></div></section><details><summary>Technical identifiers and status codes</summary><pre>{
+  &quot;metadata&quot;: {
+    &quot;case_id&quot;: &quot;case-18cc18d17570fbbd4a2a4d5a4b56fb5d0025f2697a4c91202c83a39d544b2fb0&quot;,
+    &quot;case_name&quot;: &quot;SERVICE-001&quot;,
+    &quot;title&quot;: &quot;Service Discovery&quot;,
+    &quot;case_type&quot;: &quot;service_discovery&quot;,
+    &quot;source_ip&quot;: &quot;192.168.1.10&quot;,
+    &quot;destination_ip&quot;: &quot;192.168.1.20&quot;,
+    &quot;detection_severity&quot;: &quot;medium&quot;,
+    &quot;detection_time_utc&quot;: &quot;2026-12-05T21:23:08.989754421Z&quot;,
+    &quot;ai_model_requested&quot;: &quot;qwen3:4b-instruct&quot;,
+    &quot;ai_model_returned&quot;: &quot;qwen3:4b-instruct&quot;
+  },
+  &quot;analysis_status&quot;: &quot;checks_passed&quot;,
+  &quot;review_status&quot;: &quot;pending_human_review&quot;,
+  &quot;ai_input_scope&quot;: &quot;aggregate_facts_and_validated_network_identifiers&quot;
+}</pre></details><details><summary>Observed facts and evidence counts</summary><pre>{
+  &quot;SERVICE-001&quot;: {
+    &quot;source_ip&quot;: &quot;192.168.1.10&quot;,
+    &quot;destination_ip&quot;: &quot;192.168.1.20&quot;,
+    &quot;destination_port&quot;: 8000,
+    &quot;window_seconds&quot;: &quot;1&quot;,
+    &quot;observed_span_seconds&quot;: &quot;0.079054087&quot;,
+    &quot;original_evidence_records&quot;: 5,
+    &quot;included_evidence_records&quot;: 0,
+    &quot;input_integrity&quot;: &quot;selected_checks_passed&quot;,
+    &quot;completed_exchanges&quot;: 5,
+    &quot;unique_paths&quot;: 4,
+    &quot;error_paths&quot;: 3,
+    &quot;error_responses&quot;: 3,
+    &quot;min_paths&quot;: 4,
+    &quot;min_errors&quot;: 3,
+    &quot;paths_threshold_relation&quot;: &quot;met&quot;,
+    &quot;error_paths_threshold_relation&quot;: &quot;met&quot;,
+    &quot;http_status_counts&quot;: {
+      &quot;200&quot;: 2,
+      &quot;404&quot;: 2,
+      &quot;501&quot;: 1
+    },
+    &quot;distinct_nonempty_user_agents&quot;: 1,
+    &quot;missing_or_empty_user_agent_records&quot;: 2,
+    &quot;instruction_like_user_agent_records&quot;: 0,
+    &quot;user_agent_record_counts&quot;: {
+      &quot;nonempty_records&quot;: 3,
+      &quot;distinct_nonempty_values&quot;: 1,
+      &quot;missing_or_empty_records&quot;: 2,
+      &quot;records_containing_nmap_scripting_engine_text&quot;: 3
+    },
+    &quot;http_path_name_hints&quot;: {
+      &quot;operational_name_records&quot;: 0,
+      &quot;administrative_name_records&quot;: 0
+    }
+  }
+}</pre></details><details><summary>Original measurements</summary><pre>{
+  &quot;SERVICE-001&quot;: {
+    &quot;time&quot;: {
+      &quot;first_epoch&quot;: &quot;1796505788.910700334&quot;,
+      &quot;alert_epoch&quot;: &quot;1796505788.989754421&quot;,
+      &quot;first_utc&quot;: &quot;2026-12-05T21:23:08.910700334Z&quot;,
+      &quot;alert_utc&quot;: &quot;2026-12-05T21:23:08.989754421Z&quot;,
+      &quot;basis&quot;: &quot;capture_epoch&quot;,
+      &quot;assumptions&quot;: {}
+    },
+    &quot;window&quot;: {
+      &quot;seconds&quot;: &quot;1&quot;,
+      &quot;bounds&quot;: &quot;(t-W,t]&quot;
+    },
+    &quot;observed&quot;: {
+      &quot;completed_exchanges&quot;: 5,
+      &quot;unique_paths&quot;: 4,
+      &quot;error_paths&quot;: 3,
+      &quot;error_responses&quot;: 3,
+      &quot;paths&quot;: [
+        &quot;/&quot;,
+        &quot;/evox/about&quot;,
+        &quot;/nmaplowercheck1796505787&quot;,
+        &quot;/sdk&quot;
+      ],
+      &quot;observed_span_seconds&quot;: &quot;0.079054087&quot;,
+      &quot;requests_per_window_second&quot;: &quot;5&quot;
+    },
+    &quot;thresholds&quot;: {
+      &quot;min_paths&quot;: 4,
+      &quot;min_errors&quot;: 3
+    },
+    &quot;limitations&quot;: [
+      &quot;Only complete, consistently linked plaintext HTTP/1 exchanges are analyzed.&quot;,
+      &quot;Both request and response must be inside the configured window; slow or missing responses can evade detection.&quot;,
+      &quot;Request targets are counted verbatim, including query strings; legitimate applications may trigger these experimental thresholds.&quot;,
+      &quot;An alert indicates a behavior to investigate, not proof of malicious intent or tool identity.&quot;
+    ]
+  }
+}</pre></details><details><summary>Correlation members</summary><pre>{
+  &quot;kind&quot;: &quot;single_detection&quot;,
+  &quot;gap_seconds&quot;: null,
+  &quot;shared_capture&quot;: null,
+  &quot;members&quot;: [
+    {
+      &quot;alert_name&quot;: &quot;SERVICE-001&quot;,
+      &quot;alert_id&quot;: &quot;soc-6c81e4ad0cef4c3d7fcc2b3f&quot;,
+      &quot;detection_time_utc&quot;: &quot;2026-12-05T21:23:08.989754421Z&quot;,
+      &quot;original_severity&quot;: &quot;medium&quot;
+    }
+  ]
+}</pre></details><details><summary>MITRE mapping details</summary><pre>{
+  &quot;SERVICE-001&quot;: {
+    &quot;framework&quot;: &quot;MITRE ATT&amp;CK Enterprise&quot;,
+    &quot;status&quot;: &quot;candidate&quot;,
+    &quot;techniques&quot;: [
+      {
+        &quot;technique_id&quot;: &quot;T1046&quot;,
+        &quot;technique_name&quot;: &quot;Network Service Discovery&quot;,
+        &quot;tactic_id&quot;: &quot;TA0007&quot;,
+        &quot;tactic_name&quot;: &quot;Discovery&quot;,
+        &quot;url&quot;: &quot;https://attack.mitre.org/techniques/T1046/&quot;
+      }
+    ],
+    &quot;note&quot;: &quot;HTTP service probing may be compatible with discovery; context matters.&quot;
+  }
+}</pre></details><details><summary>Python context and limitations</summary><pre>{
+  &quot;source&quot;: &quot;python&quot;,
+  &quot;executive_summary&quot;: &quot;SERVICE-001: 5 matched HTTP exchanges used 4 distinct paths; 3 distinct paths returned errors. The path and error-path thresholds were met and met, respectively. Observed span: 0.079054087 s; configured window: 1 s.&quot;,
+  &quot;possible_legitimate_explanations&quot;: [
+    &quot;Authorized service tests, monitoring or inventory tools are possible.&quot;
+  ],
+  &quot;limitations&quot;: [
+    &quot;Only matched plaintext HTTP exchanges are counted; HTTP status codes do not establish unauthorized access.&quot;,
+    &quot;User-Agent text is self-reported and does not prove tool identity.&quot;,
+    &quot;Authorization, intent and compromise are not independently established.&quot;,
+    &quot;Thresholds are experimental, not calibrated production baselines.&quot;,
+    &quot;Qwen receives aggregate facts and validated network identifiers only. Review original evidence for details; missing observations are not evidence of absence.&quot;
+  ]
+}</pre></details><details><summary>Input integrity details</summary><pre>[]</pre></details><details><summary>Evidence handling details</summary><pre>[
+  {
+    &quot;detection&quot;: &quot;SERVICE-001&quot;,
+    &quot;kind&quot;: &quot;aggregate_only&quot;,
+    &quot;message&quot;: &quot;Only aggregate facts and validated network identifiers are provided to the model. Original evidence remains in case_original.json.&quot;
+  }
+]</pre></details><p class="small">Original evidence: <code>case_original.json</code> in the case folder.</p><p><a href="#cases">Back to Security Cases</a> · <a href="#inventory-top">Back to top</a></p></article><article id="case-5"><div class="case-head"><div><div class="eyebrow">INVESTIGATION</div><h3>TCP Port Scanning</h3><span class="small">PORT-SCAN-001</span></div><div><span class="tag medium">Medium</span><span class="tag good">AI Validation Passed</span><span class="tag review">Awaiting Analyst Review</span></div></div><div class="case-meta"><div class="mini"><span class="small">MITRE ATT&amp;CK</span><div><span class="tag candidate">T1046 · candidate</span></div></div><div class="mini"><span class="small">Source → Destination</span><strong>192.168.1.10 → 192.168.1.20</strong></div><div class="mini"><span class="small">Detected (UTC)</span><strong>2026-12-05 21:06:56</strong></div><div class="mini"><span class="small">AI model</span><strong>qwen3:4b-instruct</strong></div></div><div class="split"><div class="inner"><h4>Detection summary · Python</h4><p>PORT-SCAN-001: 50 initial TCP SYN packets targeted 50 distinct destination ports. The distinct-port threshold of 50 was met. Observed span: 0.017894115 s; configured window: 1 s.</p></div><div class="inner action"><h4>AI Recommended Action</h4><p>Verify the source IP address 192.168.1.10&#x27;s network segment and device identity by checking network device logs or access control records to confirm whether it is a known internal host or an unauthorized device.</p><small>Analyst review required. No response is executed.</small></div></div><div class="case-meta"><div class="mini"><span class="small">PORT-SCAN-001 · Distinct ports</span><strong>50</strong></div><div class="mini"><span class="small">PORT-SCAN-001 · Initial SYNs</span><strong>50</strong></div><div class="mini"><span class="small">PORT-SCAN-001 · Evidence records</span><strong>50</strong></div></div><section class="integrity-section"><h3>Data Integrity &amp; Evidence Handling</h3><div class="integrity-grid"><div class="integrity-tile"><h4>Input Integrity</h4><span class="tag good">No issues detected</span><p>No issues reported by the implemented input checks; not proof of complete integrity.</p></div><div class="integrity-tile"><h4>AI Evidence Scope</h4><strong>Aggregated facts &amp; validated network identifiers</strong><p>Original evidence is not passed directly to the AI under this scope.</p></div><div class="integrity-tile"><h4>Original Evidence</h4><strong><code>case_original.json</code></strong><p>Retention indicated by the report; file presence is not checked here.</p></div></div></section><details><summary>Technical identifiers and status codes</summary><pre>{
+  &quot;metadata&quot;: {
+    &quot;case_id&quot;: &quot;case-aede0d891de2edcc31d071a34c88969ffcf4a8e9f2475a67030d4ca4091291c4&quot;,
+    &quot;case_name&quot;: &quot;PORT-SCAN-001&quot;,
+    &quot;title&quot;: &quot;TCP Port Scanning&quot;,
+    &quot;case_type&quot;: &quot;port_scan&quot;,
+    &quot;source_ip&quot;: &quot;192.168.1.10&quot;,
+    &quot;destination_ip&quot;: &quot;192.168.1.20&quot;,
+    &quot;detection_severity&quot;: &quot;medium&quot;,
+    &quot;detection_time_utc&quot;: &quot;2026-12-05T21:06:56.541722455Z&quot;,
+    &quot;ai_model_requested&quot;: &quot;qwen3:4b-instruct&quot;,
+    &quot;ai_model_returned&quot;: &quot;qwen3:4b-instruct&quot;
+  },
+  &quot;analysis_status&quot;: &quot;checks_passed&quot;,
+  &quot;review_status&quot;: &quot;pending_human_review&quot;,
+  &quot;ai_input_scope&quot;: &quot;aggregate_facts_and_validated_network_identifiers&quot;
+}</pre></details><details><summary>Observed facts and evidence counts</summary><pre>{
+  &quot;PORT-SCAN-001&quot;: {
+    &quot;source_ip&quot;: &quot;192.168.1.10&quot;,
+    &quot;destination_ip&quot;: &quot;192.168.1.20&quot;,
+    &quot;destination_port&quot;: null,
+    &quot;window_seconds&quot;: &quot;1&quot;,
+    &quot;observed_span_seconds&quot;: &quot;0.017894115&quot;,
+    &quot;original_evidence_records&quot;: 50,
+    &quot;included_evidence_records&quot;: 0,
+    &quot;input_integrity&quot;: &quot;selected_checks_passed&quot;,
+    &quot;syn_count&quot;: 50,
+    &quot;unique_ports&quot;: 50,
+    &quot;min_ports&quot;: 50,
+    &quot;ports_threshold_relation&quot;: &quot;met&quot;,
+    &quot;syn_per_window_second&quot;: &quot;50&quot;
+  }
+}</pre></details><details><summary>Original measurements</summary><pre>{
+  &quot;PORT-SCAN-001&quot;: {
+    &quot;time&quot;: {
+      &quot;first_epoch&quot;: &quot;1796504816.523828340&quot;,
+      &quot;alert_epoch&quot;: &quot;1796504816.541722455&quot;,
+      &quot;first_utc&quot;: &quot;2026-12-05T21:06:56.52382834Z&quot;,
+      &quot;alert_utc&quot;: &quot;2026-12-05T21:06:56.541722455Z&quot;,
+      &quot;basis&quot;: &quot;capture_epoch&quot;,
+      &quot;assumptions&quot;: {}
+    },
+    &quot;window&quot;: {
+      &quot;seconds&quot;: &quot;1&quot;,
+      &quot;bounds&quot;: &quot;(t-W,t]&quot;
+    },
+    &quot;observed&quot;: {
+      &quot;syn_count&quot;: 50,
+      &quot;unique_ports&quot;: 50,
+      &quot;destination_ports&quot;: [
+        21,
+        22,
+        23,
+        25,
+        42,
+        53,
+        61,
+        80,
+        97,
+        110,
+        111,
+        112,
+        113,
+        133,
+        135,
+        139,
+        143,
+        160,
+        199,
+        209,
+        256,
+        259,
+        260,
+        380,
+        384,
+        420,
+        421,
+        439,
+        443,
+        445,
+        460,
+        489,
+        531,
+        546,
+        554,
+        587,
+        644,
+        668,
+        695,
+        812,
+        841,
+        842,
+        874,
+        876,
+        889,
+        960,
+        989,
+        993,
+        994,
+        995
+      ],
+      &quot;duration_seconds&quot;: &quot;0.017894115&quot;,
+      &quot;window_pps&quot;: &quot;50&quot;
+    },
+    &quot;thresholds&quot;: {
+      &quot;min_ports&quot;: 50
+    },
+    &quot;limitations&quot;: [
+      &quot;Rileva SYN iniziali verso molte porte dello stesso host; non copre ogni tecnica di scansione.&quot;,
+      &quot;Scansioni lente o distribuite possono restare sotto soglia.&quot;,
+      &quot;Una scansione autorizzata puo soddisfare la stessa regola.&quot;,
+      &quot;I conteggi descrivono la finestra al raggiungimento della soglia, non il totale finale della scansione.&quot;,
+      &quot;I SYN ripetuti contano nei PPS, ma una porta conta una sola volta finche e presente nella finestra.&quot;
+    ]
+  }
+}</pre></details><details><summary>Correlation members</summary><pre>{
+  &quot;kind&quot;: &quot;single_detection&quot;,
+  &quot;gap_seconds&quot;: null,
+  &quot;shared_capture&quot;: null,
+  &quot;members&quot;: [
+    {
+      &quot;alert_name&quot;: &quot;PORT-SCAN-001&quot;,
+      &quot;alert_id&quot;: &quot;soc-d995ec495a83c8a698d115c2&quot;,
+      &quot;detection_time_utc&quot;: &quot;2026-12-05T21:06:56.541722455Z&quot;,
+      &quot;original_severity&quot;: &quot;medium&quot;
+    }
+  ]
+}</pre></details><details><summary>MITRE mapping details</summary><pre>{
+  &quot;PORT-SCAN-001&quot;: {
+    &quot;framework&quot;: &quot;MITRE ATT&amp;CK Enterprise&quot;,
+    &quot;status&quot;: &quot;candidate&quot;,
+    &quot;techniques&quot;: [
+      {
+        &quot;technique_id&quot;: &quot;T1046&quot;,
+        &quot;technique_name&quot;: &quot;Network Service Discovery&quot;,
+        &quot;tactic_id&quot;: &quot;TA0007&quot;,
+        &quot;tactic_name&quot;: &quot;Discovery&quot;,
+        &quot;url&quot;: &quot;https://attack.mitre.org/techniques/T1046/&quot;
+      }
+    ],
+    &quot;note&quot;: &quot;Compatible with network service discovery in the lab context.&quot;
+  }
+}</pre></details><details><summary>Python context and limitations</summary><pre>{
+  &quot;source&quot;: &quot;python&quot;,
+  &quot;executive_summary&quot;: &quot;PORT-SCAN-001: 50 initial TCP SYN packets targeted 50 distinct destination ports. The distinct-port threshold of 50 was met. Observed span: 0.017894115 s; configured window: 1 s.&quot;,
+  &quot;possible_legitimate_explanations&quot;: [
+    &quot;Authorized inventory scanning or connectivity testing is possible.&quot;
+  ],
+  &quot;limitations&quot;: [
+    &quot;Initial SYN packets do not establish open ports, completed TCP connections or absence of responses.&quot;,
+    &quot;Counts describe the threshold event, not necessarily the complete scan.&quot;,
+    &quot;Authorization, intent and compromise are not independently established.&quot;,
+    &quot;Thresholds are experimental, not calibrated production baselines.&quot;,
+    &quot;Qwen receives aggregate facts and validated network identifiers only. Review original evidence for details; missing observations are not evidence of absence.&quot;
+  ]
+}</pre></details><details><summary>Input integrity details</summary><pre>[]</pre></details><details><summary>Evidence handling details</summary><pre>[
+  {
+    &quot;detection&quot;: &quot;PORT-SCAN-001&quot;,
+    &quot;kind&quot;: &quot;aggregate_only&quot;,
+    &quot;message&quot;: &quot;Only aggregate facts and validated network identifiers are provided to the model. Original evidence remains in case_original.json.&quot;
+  }
+]</pre></details><p class="small">Original evidence: <code>case_original.json</code> in the case folder.</p><p><a href="#cases">Back to Security Cases</a> · <a href="#inventory-top">Back to top</a></p></article></section><footer>AI-Assisted Network SOC MiniLab · Dashboard v0.3.0 · Experimental lab thresholds, not production baselines.</footer></main></body></html>

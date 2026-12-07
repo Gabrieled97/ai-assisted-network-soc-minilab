@@ -1,0 +1,274 @@
+{
+  "metadata": {
+    "case_id": "case-d9b18a9224174baca79356ce3e9b15e99747e949a55c0dd502ed69c2380f68b0",
+    "case_name": "RECON-d9b18a922417",
+    "title": "Possible Network Reconnaissance",
+    "case_type": "possible_network_reconnaissance",
+    "source_ip": "192.168.1.10",
+    "destination_ip": "192.168.1.20",
+    "detection_severity": "medium",
+    "detection_time_utc": "2026-12-05T21:47:04.672962748Z",
+    "ai_model_requested": "qwen3:4b-instruct",
+    "ai_model_returned": "qwen3:4b-instruct"
+  },
+  "observed_facts": {
+    "PORT-SCAN-001": {
+      "source_ip": "192.168.1.10",
+      "destination_ip": "192.168.1.20",
+      "destination_port": null,
+      "window_seconds": "1",
+      "observed_span_seconds": "0.012121651",
+      "original_evidence_records": 50,
+      "included_evidence_records": 0,
+      "input_integrity": "selected_checks_passed",
+      "syn_count": 50,
+      "unique_ports": 50,
+      "min_ports": 50,
+      "ports_threshold_relation": "met",
+      "syn_per_window_second": "50"
+    },
+    "SERVICE-001": {
+      "source_ip": "192.168.1.10",
+      "destination_ip": "192.168.1.20",
+      "destination_port": 8000,
+      "window_seconds": "1",
+      "observed_span_seconds": "0.064944434",
+      "original_evidence_records": 5,
+      "included_evidence_records": 0,
+      "input_integrity": "selected_checks_passed",
+      "completed_exchanges": 5,
+      "unique_paths": 4,
+      "error_paths": 3,
+      "error_responses": 3,
+      "min_paths": 4,
+      "min_errors": 3,
+      "paths_threshold_relation": "met",
+      "error_paths_threshold_relation": "met",
+      "http_status_counts": {
+        "200": 2,
+        "404": 2,
+        "501": 1
+      },
+      "distinct_nonempty_user_agents": 1,
+      "missing_or_empty_user_agent_records": 2,
+      "instruction_like_user_agent_records": 0,
+      "user_agent_record_counts": {
+        "nonempty_records": 3,
+        "distinct_nonempty_values": 1,
+        "missing_or_empty_records": 2,
+        "records_containing_nmap_scripting_engine_text": 3
+      },
+      "http_path_name_hints": {
+        "operational_name_records": 0,
+        "administrative_name_records": 0
+      }
+    }
+  },
+  "original_measurements": {
+    "PORT-SCAN-001": {
+      "time": {
+        "first_epoch": "1796507224.660841097",
+        "alert_epoch": "1796507224.672962748",
+        "first_utc": "2026-12-05T21:47:04.660841097Z",
+        "alert_utc": "2026-12-05T21:47:04.672962748Z",
+        "basis": "capture_epoch",
+        "assumptions": {}
+      },
+      "window": {
+        "seconds": "1",
+        "bounds": "(t-W,t]"
+      },
+      "observed": {
+        "syn_count": 50,
+        "unique_ports": 50,
+        "destination_ports": [
+          3,
+          21,
+          22,
+          23,
+          25,
+          53,
+          80,
+          86,
+          106,
+          110,
+          111,
+          113,
+          117,
+          118,
+          135,
+          139,
+          143,
+          182,
+          192,
+          199,
+          202,
+          205,
+          209,
+          215,
+          222,
+          256,
+          305,
+          313,
+          388,
+          408,
+          443,
+          445,
+          453,
+          554,
+          587,
+          588,
+          619,
+          636,
+          648,
+          655,
+          685,
+          760,
+          764,
+          800,
+          864,
+          895,
+          947,
+          985,
+          993,
+          995
+        ],
+        "duration_seconds": "0.012121651",
+        "window_pps": "50"
+      },
+      "thresholds": {
+        "min_ports": 50
+      },
+      "limitations": [
+        "Rileva SYN iniziali verso molte porte dello stesso host; non copre ogni tecnica di scansione.",
+        "Scansioni lente o distribuite possono restare sotto soglia.",
+        "Una scansione autorizzata puo soddisfare la stessa regola.",
+        "I conteggi descrivono la finestra al raggiungimento della soglia, non il totale finale della scansione.",
+        "I SYN ripetuti contano nei PPS, ma una porta conta una sola volta finche e presente nella finestra."
+      ]
+    },
+    "SERVICE-001": {
+      "time": {
+        "first_epoch": "1796507231.552926101",
+        "alert_epoch": "1796507231.617870535",
+        "first_utc": "2026-12-05T21:47:11.552926101Z",
+        "alert_utc": "2026-12-05T21:47:11.617870535Z",
+        "basis": "capture_epoch",
+        "assumptions": {}
+      },
+      "window": {
+        "seconds": "1",
+        "bounds": "(t-W,t]"
+      },
+      "observed": {
+        "completed_exchanges": 5,
+        "unique_paths": 4,
+        "error_paths": 3,
+        "error_responses": 3,
+        "paths": [
+          "/",
+          "/HNAP1",
+          "/nmaplowercheck1796507229",
+          "/sdk"
+        ],
+        "observed_span_seconds": "0.064944434",
+        "requests_per_window_second": "5"
+      },
+      "thresholds": {
+        "min_paths": 4,
+        "min_errors": 3
+      },
+      "limitations": [
+        "Only complete, consistently linked plaintext HTTP/1 exchanges are analyzed.",
+        "Both request and response must be inside the configured window; slow or missing responses can evade detection.",
+        "Request targets are counted verbatim, including query strings; legitimate applications may trigger these experimental thresholds.",
+        "An alert indicates a behavior to investigate, not proof of malicious intent or tool identity."
+      ]
+    }
+  },
+  "ai_input_scope": "aggregate_facts_and_validated_network_identifiers",
+  "python_context": {
+    "source": "python",
+    "executive_summary": "PORT-SCAN-001: 50 initial TCP SYN packets targeted 50 distinct destination ports. The distinct-port threshold of 50 was met. Observed span: 0.012121651 s; configured window: 1 s. SERVICE-001: 5 matched HTTP exchanges used 4 distinct paths; 3 distinct paths returned errors. The path and error-path thresholds were met and met, respectively. Observed span: 0.064944434 s; configured window: 1 s.",
+    "possible_legitimate_explanations": [
+      "An authorized inventory scan followed by service testing is possible."
+    ],
+    "limitations": [
+      "Shared endpoints, capture and temporal proximity support correlation, not proof of a common incident or attacker.",
+      "Initial SYNs do not establish completed connections. Matched HTTP responses do not establish unauthorized access.",
+      "User-Agent text is self-reported and does not prove tool identity.",
+      "Authorization, intent and compromise are not independently established.",
+      "Thresholds are experimental, not calibrated production baselines.",
+      "Qwen receives aggregate facts and validated network identifiers only. Review original evidence for details; missing observations are not evidence of absence."
+    ]
+  },
+  "correlation_context": {
+    "kind": "possible_reconnaissance",
+    "gap_seconds": "6.879963353",
+    "shared_capture": true,
+    "members": [
+      {
+        "alert_name": "PORT-SCAN-001",
+        "alert_id": "soc-c7fb277cf9fa909732eda446",
+        "detection_time_utc": "2026-12-05T21:47:04.672962748Z",
+        "original_severity": "medium"
+      },
+      {
+        "alert_name": "SERVICE-001",
+        "alert_id": "soc-ca68c84fe17f06818b154d8d",
+        "detection_time_utc": "2026-12-05T21:47:11.617870535Z",
+        "original_severity": "medium"
+      }
+    ]
+  },
+  "evidence_notices": [
+    {
+      "detection": "PORT-SCAN-001",
+      "kind": "aggregate_only",
+      "message": "Only aggregate facts and validated network identifiers are provided to the model. Original evidence remains in case_original.json."
+    },
+    {
+      "detection": "SERVICE-001",
+      "kind": "aggregate_only",
+      "message": "Only aggregate facts and validated network identifiers are provided to the model. Original evidence remains in case_original.json."
+    }
+  ],
+  "input_integrity_issues": [],
+  "mitre_attack_by_detection": {
+    "PORT-SCAN-001": {
+      "framework": "MITRE ATT&CK Enterprise",
+      "status": "candidate",
+      "techniques": [
+        {
+          "technique_id": "T1046",
+          "technique_name": "Network Service Discovery",
+          "tactic_id": "TA0007",
+          "tactic_name": "Discovery",
+          "url": "https://attack.mitre.org/techniques/T1046/"
+        }
+      ],
+      "note": "Compatible with network service discovery in the lab context."
+    },
+    "SERVICE-001": {
+      "framework": "MITRE ATT&CK Enterprise",
+      "status": "candidate",
+      "techniques": [
+        {
+          "technique_id": "T1046",
+          "technique_name": "Network Service Discovery",
+          "tactic_id": "TA0007",
+          "tactic_name": "Discovery",
+          "url": "https://attack.mitre.org/techniques/T1046/"
+        }
+      ],
+      "note": "HTTP service probing may be compatible with discovery; context matters."
+    }
+  },
+  "report_schema_version": "0.7",
+  "analysis_status": "checks_passed",
+  "review_status": "pending_human_review",
+  "detection_summary": "PORT-SCAN-001: 50 initial TCP SYN packets targeted 50 distinct destination ports. The distinct-port threshold of 50 was met. Observed span: 0.012121651 s; configured window: 1 s. SERVICE-001: 5 matched HTTP exchanges used 4 distinct paths; 3 distinct paths returned errors. The path and error-path thresholds were met and met, respectively. Observed span: 0.064944434 s; configured window: 1 s.",
+  "ai_recommended_action": "Verify the source IP 192.168.1.10's network activity logs for prior connections to 192.168.1.20 to determine if the port scan and service discovery activities are part of a known legitimate process or unauthorized behavior.",
+  "raw_ai_report": "attempts/attempt-000001/ai_report.txt",
+  "ai_review_notice": "AI suggestions are untrusted and require analyst review. No response is executed."
+}

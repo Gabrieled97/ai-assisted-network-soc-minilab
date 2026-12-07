@@ -1,0 +1,151 @@
+{
+  "metadata": {
+    "case_id": "case-18cc18d17570fbbd4a2a4d5a4b56fb5d0025f2697a4c91202c83a39d544b2fb0",
+    "case_name": "SERVICE-001",
+    "title": "Service Discovery",
+    "case_type": "service_discovery",
+    "source_ip": "192.168.1.10",
+    "destination_ip": "192.168.1.20",
+    "detection_severity": "medium",
+    "detection_time_utc": "2026-12-05T21:23:08.989754421Z",
+    "ai_model_requested": "qwen3:4b-instruct",
+    "ai_model_returned": "qwen3:4b-instruct"
+  },
+  "observed_facts": {
+    "SERVICE-001": {
+      "source_ip": "192.168.1.10",
+      "destination_ip": "192.168.1.20",
+      "destination_port": 8000,
+      "window_seconds": "1",
+      "observed_span_seconds": "0.079054087",
+      "original_evidence_records": 5,
+      "included_evidence_records": 0,
+      "input_integrity": "selected_checks_passed",
+      "completed_exchanges": 5,
+      "unique_paths": 4,
+      "error_paths": 3,
+      "error_responses": 3,
+      "min_paths": 4,
+      "min_errors": 3,
+      "paths_threshold_relation": "met",
+      "error_paths_threshold_relation": "met",
+      "http_status_counts": {
+        "200": 2,
+        "404": 2,
+        "501": 1
+      },
+      "distinct_nonempty_user_agents": 1,
+      "missing_or_empty_user_agent_records": 2,
+      "instruction_like_user_agent_records": 0,
+      "user_agent_record_counts": {
+        "nonempty_records": 3,
+        "distinct_nonempty_values": 1,
+        "missing_or_empty_records": 2,
+        "records_containing_nmap_scripting_engine_text": 3
+      },
+      "http_path_name_hints": {
+        "operational_name_records": 0,
+        "administrative_name_records": 0
+      }
+    }
+  },
+  "original_measurements": {
+    "SERVICE-001": {
+      "time": {
+        "first_epoch": "1796505788.910700334",
+        "alert_epoch": "1796505788.989754421",
+        "first_utc": "2026-12-05T21:23:08.910700334Z",
+        "alert_utc": "2026-12-05T21:23:08.989754421Z",
+        "basis": "capture_epoch",
+        "assumptions": {}
+      },
+      "window": {
+        "seconds": "1",
+        "bounds": "(t-W,t]"
+      },
+      "observed": {
+        "completed_exchanges": 5,
+        "unique_paths": 4,
+        "error_paths": 3,
+        "error_responses": 3,
+        "paths": [
+          "/",
+          "/evox/about",
+          "/nmaplowercheck1796505787",
+          "/sdk"
+        ],
+        "observed_span_seconds": "0.079054087",
+        "requests_per_window_second": "5"
+      },
+      "thresholds": {
+        "min_paths": 4,
+        "min_errors": 3
+      },
+      "limitations": [
+        "Only complete, consistently linked plaintext HTTP/1 exchanges are analyzed.",
+        "Both request and response must be inside the configured window; slow or missing responses can evade detection.",
+        "Request targets are counted verbatim, including query strings; legitimate applications may trigger these experimental thresholds.",
+        "An alert indicates a behavior to investigate, not proof of malicious intent or tool identity."
+      ]
+    }
+  },
+  "ai_input_scope": "aggregate_facts_and_validated_network_identifiers",
+  "python_context": {
+    "source": "python",
+    "executive_summary": "SERVICE-001: 5 matched HTTP exchanges used 4 distinct paths; 3 distinct paths returned errors. The path and error-path thresholds were met and met, respectively. Observed span: 0.079054087 s; configured window: 1 s.",
+    "possible_legitimate_explanations": [
+      "Authorized service tests, monitoring or inventory tools are possible."
+    ],
+    "limitations": [
+      "Only matched plaintext HTTP exchanges are counted; HTTP status codes do not establish unauthorized access.",
+      "User-Agent text is self-reported and does not prove tool identity.",
+      "Authorization, intent and compromise are not independently established.",
+      "Thresholds are experimental, not calibrated production baselines.",
+      "Qwen receives aggregate facts and validated network identifiers only. Review original evidence for details; missing observations are not evidence of absence."
+    ]
+  },
+  "correlation_context": {
+    "kind": "single_detection",
+    "gap_seconds": null,
+    "shared_capture": null,
+    "members": [
+      {
+        "alert_name": "SERVICE-001",
+        "alert_id": "soc-6c81e4ad0cef4c3d7fcc2b3f",
+        "detection_time_utc": "2026-12-05T21:23:08.989754421Z",
+        "original_severity": "medium"
+      }
+    ]
+  },
+  "evidence_notices": [
+    {
+      "detection": "SERVICE-001",
+      "kind": "aggregate_only",
+      "message": "Only aggregate facts and validated network identifiers are provided to the model. Original evidence remains in case_original.json."
+    }
+  ],
+  "input_integrity_issues": [],
+  "mitre_attack_by_detection": {
+    "SERVICE-001": {
+      "framework": "MITRE ATT&CK Enterprise",
+      "status": "candidate",
+      "techniques": [
+        {
+          "technique_id": "T1046",
+          "technique_name": "Network Service Discovery",
+          "tactic_id": "TA0007",
+          "tactic_name": "Discovery",
+          "url": "https://attack.mitre.org/techniques/T1046/"
+        }
+      ],
+      "note": "HTTP service probing may be compatible with discovery; context matters."
+    }
+  },
+  "report_schema_version": "0.7",
+  "analysis_status": "checks_passed",
+  "review_status": "pending_human_review",
+  "detection_summary": "SERVICE-001: 5 matched HTTP exchanges used 4 distinct paths; 3 distinct paths returned errors. The path and error-path thresholds were met and met, respectively. Observed span: 0.079054087 s; configured window: 1 s.",
+  "ai_recommended_action": "Verify the user-agent records containing 'nmap scripting engine' text by reviewing the raw evidence for source IP 192.168.1.10 and destination IP 192.168.1.20 to confirm the presence of actual Nmap tool usage in the traffic.",
+  "raw_ai_report": "attempts/attempt-000001/ai_report.txt",
+  "ai_review_notice": "AI suggestions are untrusted and require analyst review. No response is executed."
+}

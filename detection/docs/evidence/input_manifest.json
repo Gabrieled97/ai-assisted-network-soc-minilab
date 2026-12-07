@@ -1,0 +1,103 @@
+{
+  "schema_version": "1.0",
+  "source_archive": "SOC-LAB_progetto_attuale.tar.gz",
+  "purpose": "Source identity and byte-preservation record; not a TShark extraction manifest.",
+  "files": [
+    {
+      "path": "data/processed/http_normal_traffic.csv",
+      "size_bytes": 6508,
+      "sha256": "21d7be3a79dbb7fadf927fa27073bb9a297ddd8700d9b1d632ed041e75337120",
+      "bytes_equal_to_uploaded_archive_member": true
+    },
+    {
+      "path": "data/processed/http_normal_traffic_http.csv",
+      "size_bytes": 1398,
+      "sha256": "6e60ab74002ce9fa3e6155e155558594548d2c1321fcfd992e1c9300fad57d71",
+      "bytes_equal_to_uploaded_archive_member": true
+    },
+    {
+      "path": "data/processed/service_discovery_nmap_sv_http.csv",
+      "size_bytes": 2225,
+      "sha256": "e5fce6e780e71b4fd0fccaef3209863a5908149430dbf0b5abef9420d92099e0",
+      "bytes_equal_to_uploaded_archive_member": true
+    },
+    {
+      "path": "data/processed/tcp_portscan_closed_ports.csv",
+      "size_bytes": 205784,
+      "sha256": "0b6a03fdb1730c4995aa950090dd46ee3c74bd4dfb96a64e2bd67da7d6a1bb5c",
+      "bytes_equal_to_uploaded_archive_member": true
+    },
+    {
+      "path": "data/processed/tcp_portscan_open_port_8000.csv",
+      "size_bytes": 419,
+      "sha256": "a975ee0da591d293ce36331e44b0b8a69d05439eb1b6cd0c46a8c89396439868",
+      "bytes_equal_to_uploaded_archive_member": true
+    },
+    {
+      "path": "data/raw/http_normal_traffic.pcapng",
+      "size_bytes": 9776,
+      "sha256": "184e556ef90a1ea49249b80bd98a0e2ca8008a55b3a0bc2a2342c35be309b67d",
+      "bytes_equal_to_uploaded_archive_member": true
+    },
+    {
+      "path": "data/raw/http_suspicious_traffic.pcapng",
+      "size_bytes": 9356,
+      "sha256": "64ac3328a4530599bcfd8a872f796240771ef99571e61f810e3d7bebc7067665",
+      "bytes_equal_to_uploaded_archive_member": true
+    },
+    {
+      "path": "data/raw/icmp_anomalous_traffic.pcapng",
+      "size_bytes": 26728,
+      "sha256": "d9cd7a7befd85db26a217ae9d45036b87b840ce37528dc99233848fdffc3e2c5",
+      "bytes_equal_to_uploaded_archive_member": true
+    },
+    {
+      "path": "data/raw/icmp_normal_traffic.pcapng",
+      "size_bytes": 8248,
+      "sha256": "9c6091d6812d2c3e5c8d424f586ecb8d9c36c6f32decbfb4c615702430e1fe5b",
+      "bytes_equal_to_uploaded_archive_member": true
+    },
+    {
+      "path": "data/raw/service_discovery_nmap_sv.pcapng",
+      "size_bytes": 195036,
+      "sha256": "7ffb856ae126a69bafb016aedcb9302da6172687adf0efe4dd67d6b637b054dc",
+      "bytes_equal_to_uploaded_archive_member": true
+    },
+    {
+      "path": "data/raw/ssh_auth_success_failed.pcapng",
+      "size_bytes": 48656,
+      "sha256": "f3f14f1dd582306becef365cbf0666d9977b7416caefe49d7542821d1ee1fe21",
+      "bytes_equal_to_uploaded_archive_member": true
+    },
+    {
+      "path": "data/raw/ssh_authentication_logs.txt",
+      "size_bytes": 332,
+      "sha256": "22dcea07f3886989acb91af06c34f5c505d584ec85113c98399c46f5cb61ed89",
+      "bytes_equal_to_uploaded_archive_member": true
+    },
+    {
+      "path": "data/raw/ssh_failed_auth_51464.pcapng",
+      "size_bytes": 9744,
+      "sha256": "ac43ff3c59eb110e6043648462999ee927cf74a90121fa6d5b90d934bf3cf2e7",
+      "bytes_equal_to_uploaded_archive_member": true
+    },
+    {
+      "path": "data/raw/tcp_connect_scan_port_8000.pcapng",
+      "size_bytes": 744,
+      "sha256": "e5bed3e19df31ee73f1a872967bc1554589e77e07554b36b9a26cb5472fbab1b",
+      "bytes_equal_to_uploaded_archive_member": true
+    },
+    {
+      "path": "data/raw/tcp_portscan_closed_ports.pcapng",
+      "size_bytes": 180328,
+      "sha256": "19c8fa4bdc3f4f5df4b3430b5a2997d0506e1ab0b72d6fdfb0077d36be5c8ab6",
+      "bytes_equal_to_uploaded_archive_member": true
+    },
+    {
+      "path": "data/raw/tcp_portscan_open_port_8000.pcapng",
+      "size_bytes": 604,
+      "sha256": "0d9aea770309f7013eded8ac4233b0179609e0560ed9c369b631dbf5cf46936a",
+      "bytes_equal_to_uploaded_archive_member": true
+    }
+  ]
+}

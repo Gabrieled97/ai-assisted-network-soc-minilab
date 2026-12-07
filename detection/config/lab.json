@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "profile": "lab_demonstration",
+  "extraction": {
+    "http_decode_ports": [
+      8000
+    ],
+    "tshark_timeout_seconds": 120
+  },
+  "port_scan": {
+    "window_seconds": "1",
+    "min_ports": 50
+  },
+  "service_discovery": {
+    "window_seconds": "1",
+    "min_paths": 4,
+    "min_errors": 3
+  },
+  "ssh_failed": {
+    "window_seconds": "60",
+    "min_failures": 2,
+    "year": 2026,
+    "timezone": "UTC",
+    "timezone_confirmed": true,
+    "destination_ip": "192.168.1.20",
+    "destination_port": 22
+  },
+  "icmp_anomaly": {
+    "window_seconds": "1",
+    "min_requests": 6
+  },
+  "http_suspicious": {
+    "window_seconds": "180",
+    "min_404_paths": 5,
+    "min_404_ratio": "0.8"
+  },
+  "correlation_seconds": "30"
+}

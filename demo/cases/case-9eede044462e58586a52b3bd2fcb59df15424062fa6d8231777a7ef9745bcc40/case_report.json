@@ -1,0 +1,152 @@
+{
+  "metadata": {
+    "case_id": "case-9eede044462e58586a52b3bd2fcb59df15424062fa6d8231777a7ef9745bcc40",
+    "case_name": "HTTP-001",
+    "title": "Suspicious HTTP Requests",
+    "case_type": "http_suspicious",
+    "source_ip": "192.168.1.10",
+    "destination_ip": "192.168.1.20",
+    "detection_severity": "medium",
+    "detection_time_utc": "2026-12-05T21:41:25.016631921Z",
+    "ai_model_requested": "qwen3:4b-instruct",
+    "ai_model_returned": "qwen3:4b-instruct"
+  },
+  "observed_facts": {
+    "HTTP-001": {
+      "source_ip": "192.168.1.10",
+      "destination_ip": "192.168.1.20",
+      "destination_port": 8000,
+      "window_seconds": "180",
+      "observed_span_seconds": "8.142803931",
+      "original_evidence_records": 5,
+      "included_evidence_records": 0,
+      "input_integrity": "selected_checks_passed",
+      "completed_exchanges": 5,
+      "unique_404_paths": 5,
+      "responses_404": 5,
+      "response_404_ratio_approx_6dp": "1.000000",
+      "min_404_ratio": "0.8",
+      "min_404_paths": 5,
+      "paths_threshold_relation": "met",
+      "ratio_threshold_relation": "exceeded",
+      "http_status_counts": {
+        "404": 5
+      },
+      "distinct_nonempty_user_agents": 1,
+      "missing_or_empty_user_agent_records": 0,
+      "instruction_like_user_agent_records": 0,
+      "user_agent_record_counts": {
+        "nonempty_records": 5,
+        "distinct_nonempty_values": 1,
+        "missing_or_empty_records": 0,
+        "records_containing_nmap_scripting_engine_text": 0
+      },
+      "http_path_name_hints": {
+        "operational_name_records": 0,
+        "administrative_name_records": 4
+      }
+    }
+  },
+  "original_measurements": {
+    "HTTP-001": {
+      "time": {
+        "first_epoch": "1796506876.873827990",
+        "alert_epoch": "1796506885.016631921",
+        "first_utc": "2026-12-05T21:41:16.87382799Z",
+        "alert_utc": "2026-12-05T21:41:25.016631921Z",
+        "basis": "capture_epoch",
+        "assumptions": {}
+      },
+      "window": {
+        "seconds": "180",
+        "bounds": "(t-W,t]"
+      },
+      "observed": {
+        "completed_exchanges": 5,
+        "unique_404_paths": 5,
+        "responses_404": 5,
+        "response_404_ratio": "1",
+        "paths_404": [
+          "/admin",
+          "/backup",
+          "/config",
+          "/login",
+          "/test"
+        ],
+        "observed_span_seconds": "8.142803931"
+      },
+      "thresholds": {
+        "min_404_paths": 5,
+        "min_404_ratio": "0.8"
+      },
+      "limitations": [
+        "Only complete, consistently linked plaintext HTTP/1 exchanges are analyzed.",
+        "Both request and response must be inside the configured window; slow or missing responses can evade detection.",
+        "Request targets are counted verbatim, including query strings; legitimate applications may trigger these experimental thresholds.",
+        "An alert indicates a behavior to investigate, not proof of malicious intent or tool identity.",
+        "The 404 ratio uses only complete matched exchanges; unmatched traffic is not in its denominator.",
+        "The lab thresholds were selected using a small controlled dataset, not a general production baseline."
+      ]
+    }
+  },
+  "ai_input_scope": "aggregate_facts_and_validated_network_identifiers",
+  "python_context": {
+    "source": "python",
+    "executive_summary": "HTTP-001: 5 of 5 matched HTTP exchanges returned 404 across 5 distinct 404 paths. The distinct-path and 404-ratio thresholds were met and exceeded, respectively. Observed span: 8.142803931 s; configured window: 180 s.",
+    "possible_legitimate_explanations": [
+      "Broken links, misconfigured clients or authorized application tests are possible."
+    ],
+    "limitations": [
+      "The 404 ratio applies only to matched HTTP exchanges in the detection, not all network traffic.",
+      "HTTP 404 does not prove that a resource is absent, that no other access occurred or that compromise occurred.",
+      "User-Agent text is self-reported and does not prove tool identity.",
+      "Authorization, intent and compromise are not independently established.",
+      "Thresholds are experimental, not calibrated production baselines.",
+      "Qwen receives aggregate facts and validated network identifiers only. Review original evidence for details; missing observations are not evidence of absence."
+    ]
+  },
+  "correlation_context": {
+    "kind": "single_detection",
+    "gap_seconds": null,
+    "shared_capture": null,
+    "members": [
+      {
+        "alert_name": "HTTP-001",
+        "alert_id": "soc-4cf6fb75e91482ab431f53f1",
+        "detection_time_utc": "2026-12-05T21:41:25.016631921Z",
+        "original_severity": "medium"
+      }
+    ]
+  },
+  "evidence_notices": [
+    {
+      "detection": "HTTP-001",
+      "kind": "aggregate_only",
+      "message": "Only aggregate facts and validated network identifiers are provided to the model. Original evidence remains in case_original.json."
+    }
+  ],
+  "input_integrity_issues": [],
+  "mitre_attack_by_detection": {
+    "HTTP-001": {
+      "framework": "MITRE ATT&CK Enterprise",
+      "status": "candidate",
+      "techniques": [
+        {
+          "technique_id": "T1595.003",
+          "technique_name": "Wordlist Scanning",
+          "tactic_id": "TA0043",
+          "tactic_name": "Reconnaissance",
+          "url": "https://attack.mitre.org/techniques/T1595/003/"
+        }
+      ],
+      "note": "Possible match only in a reconnaissance context; repeated 404s do not prove wordlist use."
+    }
+  },
+  "report_schema_version": "0.7",
+  "analysis_status": "checks_passed",
+  "review_status": "pending_human_review",
+  "detection_summary": "HTTP-001: 5 of 5 matched HTTP exchanges returned 404 across 5 distinct 404 paths. The distinct-path and 404-ratio thresholds were met and exceeded, respectively. Observed span: 8.142803931 s; configured window: 180 s.",
+  "ai_recommended_action": "Verify the administrative name records associated with the 404 paths to determine if they correspond to known system or application endpoints that may indicate misconfiguration or unauthorized access attempts.",
+  "raw_ai_report": "attempts/attempt-000001/ai_report.txt",
+  "ai_review_notice": "AI suggestions are untrusted and require analyst review. No response is executed."
+}

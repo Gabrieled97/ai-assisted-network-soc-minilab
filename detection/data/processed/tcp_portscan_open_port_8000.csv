@@ -1,0 +1,4 @@
+frame.number,frame.time_epoch,ip.src,ip.dst,tcp.srcport,tcp.dstport,tcp.flags.syn,tcp.flags.ack,tcp.flags.reset,tcp.stream
+"1","1794951660.068947053","192.168.1.10","192.168.1.20","64027","8000","True","False","False","0"
+"2","1794951660.069262013","192.168.1.20","192.168.1.10","8000","64027","True","True","False","0"
+"3","1794951660.071751645","192.168.1.10","192.168.1.20","64027","8000","False","False","True","0"

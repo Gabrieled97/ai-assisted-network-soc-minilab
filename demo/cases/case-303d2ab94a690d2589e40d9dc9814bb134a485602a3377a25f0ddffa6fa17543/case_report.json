@@ -1,0 +1,115 @@
+{
+  "metadata": {
+    "case_id": "case-303d2ab94a690d2589e40d9dc9814bb134a485602a3377a25f0ddffa6fa17543",
+    "case_name": "ICMP-001",
+    "title": "Anomalous ICMP Traffic",
+    "case_type": "icmp_anomaly",
+    "source_ip": "192.168.1.10",
+    "destination_ip": "192.168.1.20",
+    "detection_severity": "medium",
+    "detection_time_utc": "2026-12-05T21:34:50.459125255Z",
+    "ai_model_requested": "qwen3:4b-instruct",
+    "ai_model_returned": "qwen3:4b-instruct"
+  },
+  "observed_facts": {
+    "ICMP-001": {
+      "source_ip": "192.168.1.10",
+      "destination_ip": "192.168.1.20",
+      "destination_port": null,
+      "window_seconds": "1",
+      "observed_span_seconds": "0.520811469",
+      "original_evidence_records": 6,
+      "included_evidence_records": 0,
+      "input_integrity": "selected_checks_passed",
+      "echo_request_count": 6,
+      "min_requests": 6,
+      "requests_threshold_relation": "met",
+      "echo_requests_per_window_second": "6",
+      "packet_evidence_records": 6
+    }
+  },
+  "original_measurements": {
+    "ICMP-001": {
+      "time": {
+        "first_epoch": "1796506489.938313786",
+        "alert_epoch": "1796506490.459125255",
+        "first_utc": "2026-12-05T21:34:49.938313786Z",
+        "alert_utc": "2026-12-05T21:34:50.459125255Z",
+        "basis": "capture_epoch",
+        "assumptions": {}
+      },
+      "window": {
+        "seconds": "1",
+        "bounds": "(t-W,t]"
+      },
+      "observed": {
+        "echo_request_count": 6,
+        "duration_seconds": "0.520811469",
+        "window_pps": "6",
+        "icmp_type": 8,
+        "icmp_code": 0
+      },
+      "thresholds": {
+        "min_requests": 6
+      },
+      "limitations": [
+        "Conta solo ICMPv4 Echo Request (tipo 8, codice 0), non le risposte o il traffico ICMP complessivo.",
+        "Un ritmo elevato puo derivare da diagnostica autorizzata; questa regola non dimostra un attacco DoS.",
+        "La soglia e sperimentale e va calibrata sul contesto.",
+        "PPS = richieste nella finestra / durata configurata; non e una media calcolata sulla sola durata del burst.",
+        "Un intervallo parzialmente catturato non dimostra l'assenza di altri pacchetti nel resto della finestra."
+      ]
+    }
+  },
+  "ai_input_scope": "aggregate_facts_and_validated_network_identifiers",
+  "python_context": {
+    "source": "python",
+    "executive_summary": "ICMP-001: 6 ICMPv4 Echo Requests were counted. The request threshold of 6 was met. Observed span: 0.520811469 s; configured window: 1 s.",
+    "possible_legitimate_explanations": [
+      "Routine ping diagnostics or scheduled monitoring are possible."
+    ],
+    "limitations": [
+      "Echo Request counts do not establish absence of Echo Replies or sustained activity.",
+      "No independent normal-traffic baseline or service-impact measurement is supplied; denial of service is not established.",
+      "Authorization, intent and compromise are not independently established.",
+      "Thresholds are experimental, not calibrated production baselines.",
+      "Qwen receives aggregate facts and validated network identifiers only. Review original evidence for details; missing observations are not evidence of absence."
+    ]
+  },
+  "correlation_context": {
+    "kind": "single_detection",
+    "gap_seconds": null,
+    "shared_capture": null,
+    "members": [
+      {
+        "alert_name": "ICMP-001",
+        "alert_id": "soc-e4e80e22e6534f2d2c96f685",
+        "detection_time_utc": "2026-12-05T21:34:50.459125255Z",
+        "original_severity": "medium"
+      }
+    ]
+  },
+  "evidence_notices": [
+    {
+      "detection": "ICMP-001",
+      "kind": "aggregate_only",
+      "message": "Only aggregate facts and validated network identifiers are provided to the model. Original evidence remains in case_original.json."
+    }
+  ],
+  "input_integrity_issues": [],
+  "mitre_attack_by_detection": {
+    "ICMP-001": {
+      "framework": "MITRE ATT&CK Enterprise",
+      "status": "not_mapped",
+      "techniques": [],
+      "note": "Observed behavior alone does not support a specific technique."
+    }
+  },
+  "report_schema_version": "0.7",
+  "analysis_status": "checks_passed",
+  "review_status": "pending_human_review",
+  "detection_summary": "ICMP-001: 6 ICMPv4 Echo Requests were counted. The request threshold of 6 was met. Observed span: 0.520811469 s; configured window: 1 s.",
+  "ai_recommended_action": "Verify the source IP 192.168.1.10's normal ICMP traffic patterns by reviewing historical echo request counts over a 10-second window to confirm whether the observed activity aligns with baseline behavior.",
+  "raw_ai_report": "attempts/attempt-000001/ai_report.txt",
+  "ai_review_notice": "AI suggestions are untrusted and require analyst review. No response is executed."
+}

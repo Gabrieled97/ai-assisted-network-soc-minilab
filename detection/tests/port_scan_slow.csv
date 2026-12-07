@@ -1,0 +1,4 @@
+frame.number,frame.time_epoch,ip.src,ip.dst,tcp.srcport,tcp.dstport,tcp.flags.syn,tcp.flags.ack,tcp.flags.reset,tcp.stream
+1,0.0,192.0.2.10,192.0.2.20,61426,22,True,False,False,0
+2,1.1,192.0.2.10,192.0.2.20,61426,53,True,False,False,1
+3,2.2,192.0.2.10,192.0.2.20,61426,80,True,False,False,2

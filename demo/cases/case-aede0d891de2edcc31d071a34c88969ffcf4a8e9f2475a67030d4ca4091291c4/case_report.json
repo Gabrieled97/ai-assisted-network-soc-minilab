@@ -1,0 +1,174 @@
+{
+  "metadata": {
+    "case_id": "case-aede0d891de2edcc31d071a34c88969ffcf4a8e9f2475a67030d4ca4091291c4",
+    "case_name": "PORT-SCAN-001",
+    "title": "TCP Port Scanning",
+    "case_type": "port_scan",
+    "source_ip": "192.168.1.10",
+    "destination_ip": "192.168.1.20",
+    "detection_severity": "medium",
+    "detection_time_utc": "2026-12-05T21:06:56.541722455Z",
+    "ai_model_requested": "qwen3:4b-instruct",
+    "ai_model_returned": "qwen3:4b-instruct"
+  },
+  "observed_facts": {
+    "PORT-SCAN-001": {
+      "source_ip": "192.168.1.10",
+      "destination_ip": "192.168.1.20",
+      "destination_port": null,
+      "window_seconds": "1",
+      "observed_span_seconds": "0.017894115",
+      "original_evidence_records": 50,
+      "included_evidence_records": 0,
+      "input_integrity": "selected_checks_passed",
+      "syn_count": 50,
+      "unique_ports": 50,
+      "min_ports": 50,
+      "ports_threshold_relation": "met",
+      "syn_per_window_second": "50"
+    }
+  },
+  "original_measurements": {
+    "PORT-SCAN-001": {
+      "time": {
+        "first_epoch": "1796504816.523828340",
+        "alert_epoch": "1796504816.541722455",
+        "first_utc": "2026-12-05T21:06:56.52382834Z",
+        "alert_utc": "2026-12-05T21:06:56.541722455Z",
+        "basis": "capture_epoch",
+        "assumptions": {}
+      },
+      "window": {
+        "seconds": "1",
+        "bounds": "(t-W,t]"
+      },
+      "observed": {
+        "syn_count": 50,
+        "unique_ports": 50,
+        "destination_ports": [
+          21,
+          22,
+          23,
+          25,
+          42,
+          53,
+          61,
+          80,
+          97,
+          110,
+          111,
+          112,
+          113,
+          133,
+          135,
+          139,
+          143,
+          160,
+          199,
+          209,
+          256,
+          259,
+          260,
+          380,
+          384,
+          420,
+          421,
+          439,
+          443,
+          445,
+          460,
+          489,
+          531,
+          546,
+          554,
+          587,
+          644,
+          668,
+          695,
+          812,
+          841,
+          842,
+          874,
+          876,
+          889,
+          960,
+          989,
+          993,
+          994,
+          995
+        ],
+        "duration_seconds": "0.017894115",
+        "window_pps": "50"
+      },
+      "thresholds": {
+        "min_ports": 50
+      },
+      "limitations": [
+        "Rileva SYN iniziali verso molte porte dello stesso host; non copre ogni tecnica di scansione.",
+        "Scansioni lente o distribuite possono restare sotto soglia.",
+        "Una scansione autorizzata puo soddisfare la stessa regola.",
+        "I conteggi descrivono la finestra al raggiungimento della soglia, non il totale finale della scansione.",
+        "I SYN ripetuti contano nei PPS, ma una porta conta una sola volta finche e presente nella finestra."
+      ]
+    }
+  },
+  "ai_input_scope": "aggregate_facts_and_validated_network_identifiers",
+  "python_context": {
+    "source": "python",
+    "executive_summary": "PORT-SCAN-001: 50 initial TCP SYN packets targeted 50 distinct destination ports. The distinct-port threshold of 50 was met. Observed span: 0.017894115 s; configured window: 1 s.",
+    "possible_legitimate_explanations": [
+      "Authorized inventory scanning or connectivity testing is possible."
+    ],
+    "limitations": [
+      "Initial SYN packets do not establish open ports, completed TCP connections or absence of responses.",
+      "Counts describe the threshold event, not necessarily the complete scan.",
+      "Authorization, intent and compromise are not independently established.",
+      "Thresholds are experimental, not calibrated production baselines.",
+      "Qwen receives aggregate facts and validated network identifiers only. Review original evidence for details; missing observations are not evidence of absence."
+    ]
+  },
+  "correlation_context": {
+    "kind": "single_detection",
+    "gap_seconds": null,
+    "shared_capture": null,
+    "members": [
+      {
+        "alert_name": "PORT-SCAN-001",
+        "alert_id": "soc-d995ec495a83c8a698d115c2",
+        "detection_time_utc": "2026-12-05T21:06:56.541722455Z",
+        "original_severity": "medium"
+      }
+    ]
+  },
+  "evidence_notices": [
+    {
+      "detection": "PORT-SCAN-001",
+      "kind": "aggregate_only",
+      "message": "Only aggregate facts and validated network identifiers are provided to the model. Original evidence remains in case_original.json."
+    }
+  ],
+  "input_integrity_issues": [],
+  "mitre_attack_by_detection": {
+    "PORT-SCAN-001": {
+      "framework": "MITRE ATT&CK Enterprise",
+      "status": "candidate",
+      "techniques": [
+        {
+          "technique_id": "T1046",
+          "technique_name": "Network Service Discovery",
+          "tactic_id": "TA0007",
+          "tactic_name": "Discovery",
+          "url": "https://attack.mitre.org/techniques/T1046/"
+        }
+      ],
+      "note": "Compatible with network service discovery in the lab context."
+    }
+  },
+  "report_schema_version": "0.7",
+  "analysis_status": "checks_passed",
+  "review_status": "pending_human_review",
+  "detection_summary": "PORT-SCAN-001: 50 initial TCP SYN packets targeted 50 distinct destination ports. The distinct-port threshold of 50 was met. Observed span: 0.017894115 s; configured window: 1 s.",
+  "ai_recommended_action": "Verify the source IP address 192.168.1.10's network segment and device identity by checking network device logs or access control records to confirm whether it is a known internal host or an unauthorized device.",
+  "raw_ai_report": "attempts/attempt-000001/ai_report.txt",
+  "ai_review_notice": "AI suggestions are untrusted and require analyst review. No response is executed."
+}

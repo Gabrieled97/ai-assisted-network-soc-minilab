@@ -1,0 +1,145 @@
+{
+  "metadata": {
+    "case_id": "case-ee0fc408edfe73b5d16affaab4c3936c671b75ff2585f92425a3e8f9ac01d841",
+    "case_name": "SSH-001",
+    "title": "SSH Failed Login",
+    "case_type": "ssh_failed",
+    "source_ip": "192.168.1.10",
+    "destination_ip": "192.168.1.20",
+    "detection_severity": "medium",
+    "detection_time_utc": "2026-12-05T21:29:57.021217Z",
+    "ai_model_requested": "qwen3:4b-instruct",
+    "ai_model_returned": "qwen3:4b-instruct"
+  },
+  "observed_facts": {
+    "SSH-001": {
+      "source_ip": "192.168.1.10",
+      "destination_ip": "192.168.1.20",
+      "destination_port": 22,
+      "window_seconds": "60",
+      "observed_span_seconds": "7.956063",
+      "original_evidence_records": 4,
+      "included_evidence_records": 0,
+      "input_integrity": "selected_checks_passed",
+      "failed_authentications": 2,
+      "min_failures": 2,
+      "failures_threshold_relation": "met",
+      "distinct_users": 1,
+      "users": [
+        "soclab"
+      ],
+      "failed_log_records": 2,
+      "packet_context_records": 2
+    }
+  },
+  "original_measurements": {
+    "SSH-001": {
+      "time": {
+        "first_epoch": "1796506189.065154",
+        "alert_epoch": "1796506197.021217",
+        "first_utc": "2026-12-05T21:29:49.065154Z",
+        "alert_utc": "2026-12-05T21:29:57.021217Z",
+        "basis": "ssh_log_explicit_offset",
+        "assumptions": {
+          "year": 2026,
+          "timezone": "UTC",
+          "timezone_confirmed": true,
+          "year_source": "timestamp",
+          "timezone_source": "timestamp_offset",
+          "source_includes_year": true,
+          "source_includes_timezone": true,
+          "source_precision_seconds": 1e-06,
+          "single_year_only": false,
+          "configured_values_apply_to_legacy_only": true
+        }
+      },
+      "window": {
+        "seconds": "60",
+        "bounds": "(t-W,t]"
+      },
+      "observed": {
+        "failed_authentications": 2,
+        "distinct_users": 1,
+        "users": [
+          "soclab"
+        ],
+        "source_ports": [
+          35640
+        ],
+        "duration_seconds": "7.956063",
+        "failures_per_window_second": "0.03333333333333333333333333333",
+        "connection_context_frames": 2,
+        "server_host": "UbuntuSocLab"
+      },
+      "thresholds": {
+        "min_failures": 2
+      },
+      "limitations": [
+        "Ripetuti errori di password sono un segnale da investigare, non prova di brute force.",
+        "Record con gli stessi campi e timestamp alla precisione originale vengono conteggiati una volta.",
+        "I pacchetti SSH cifrati non mostrano l'esito dell'autenticazione.",
+        "I record ISO 8601 includono data e offset; questo non prova la sincronizzazione NTP."
+      ]
+    }
+  },
+  "ai_input_scope": "aggregate_facts_and_validated_network_identifiers",
+  "python_context": {
+    "source": "python",
+    "executive_summary": "SSH-001: Server logs contain 2 failed authentications; distinct user count: 1. The failure threshold of 2 was met. Observed span: 7.956063 s; configured window: 60 s.",
+    "possible_legitimate_explanations": [
+      "Mistyped credentials or client retry/configuration errors are possible."
+    ],
+    "limitations": [
+      "Failed authentication log records do not establish brute force or absence of a successful SSH session.",
+      "Packet context is not a count of authentication attempts; encrypted packets do not reveal authentication outcomes.",
+      "Log timestamps use configured normalization assumptions.",
+      "Authorization, intent and compromise are not independently established.",
+      "Thresholds are experimental, not calibrated production baselines.",
+      "Qwen receives aggregate facts and validated network identifiers only. Review original evidence for details; missing observations are not evidence of absence."
+    ]
+  },
+  "correlation_context": {
+    "kind": "single_detection",
+    "gap_seconds": null,
+    "shared_capture": null,
+    "members": [
+      {
+        "alert_name": "SSH-001",
+        "alert_id": "soc-6878daba1446bf20202e0191",
+        "detection_time_utc": "2026-12-05T21:29:57.021217Z",
+        "original_severity": "medium"
+      }
+    ]
+  },
+  "evidence_notices": [
+    {
+      "detection": "SSH-001",
+      "kind": "aggregate_only",
+      "message": "Only aggregate facts and validated network identifiers are provided to the model. Original evidence remains in case_original.json."
+    }
+  ],
+  "input_integrity_issues": [],
+  "mitre_attack_by_detection": {
+    "SSH-001": {
+      "framework": "MITRE ATT&CK Enterprise",
+      "status": "candidate",
+      "techniques": [
+        {
+          "technique_id": "T1110.001",
+          "technique_name": "Password Guessing",
+          "tactic_id": "TA0006",
+          "tactic_name": "Credential Access",
+          "url": "https://attack.mitre.org/techniques/T1110/001/"
+        }
+      ],
+      "note": "Repeated authentication failures may indicate guessing; they do not prove it."
+    }
+  },
+  "report_schema_version": "0.7",
+  "analysis_status": "checks_passed",
+  "review_status": "pending_human_review",
+  "detection_summary": "SSH-001: Server logs contain 2 failed authentications; distinct user count: 1. The failure threshold of 2 was met. Observed span: 7.956063 s; configured window: 60 s.",
+  "ai_recommended_action": "Verify the SSH authentication failure records for the source IP 192.168.1.10 and destination IP 192.168.1.20 within the 7.96-second observation window to confirm the sequence and timing of the failed login attempts.",
+  "raw_ai_report": "attempts/attempt-000001/ai_report.txt",
+  "ai_review_notice": "AI suggestions are untrusted and require analyst review. No response is executed."
+}

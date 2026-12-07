@@ -1,0 +1,58 @@
+RIFERIMENTO PYTHON SUI FILE DEL LABORATORIO
+Prodotto con il lettore limitato usato dai test, non con una nuova estrazione TShark.
+L'esecuzione completa con TShark deve ancora essere verificata sulla VM Ubuntu.
+
+AI-Assisted SOC Network Lab — Detection Engine v0.1.1
+Profilo: lab_demonstration
+Origine dei dati: restricted_test_fixture_decoder
+Pacchetti analizzati: 4715
+Alert: 6
+AI locale: non ancora integrata; triage_input.json è il suo futuro ingresso.
+
+Scansione di più porte TCP: 2
+Possibile probing HTTP rapido: 1
+Autenticazioni SSH fallite ripetute: 1
+Frequenza elevata di ICMP Echo Request: 1
+Possibile enumerazione di risorse HTTP: 1
+
+[PORT-SCAN-001] Scansione di più porte TCP
+  192.168.1.10 -> 192.168.1.20
+  Orario: 2026-11-17T21:01:55.914256411Z
+  Osservato: {"syn_count": 50, "unique_ports": 50, "destination_ports": [21, 22, 23, 25, 53, 80, 110, 111, 113, 135, 139, 143, 199, 255, 256, 443, 445, 554, 587, 700, 787, 993, 995, 1025, 1039, 1078, 1088, 1097, 1154, 1600, 1720, 1723, 2000, 2048, 2382, 2525, 3306, 3371, 3389, 5810, 5900, 5925, 5952, 8002, 8080, 8888, 18988, 19842, 22939, 52848], "duration_seconds": "0.012980170", "window_pps": "50"}
+  Evidenze: 50; dettaglio in alerts.json
+
+[PORT-SCAN-002] Scansione di più porte TCP
+  192.168.1.10 -> 192.168.1.20
+  Orario: 2026-11-19T21:17:38.449634777Z
+  Osservato: {"syn_count": 50, "unique_ports": 50, "destination_ports": [21, 22, 23, 25, 53, 80, 110, 111, 113, 125, 135, 139, 143, 199, 256, 427, 443, 445, 554, 587, 683, 993, 995, 1025, 1035, 1091, 1105, 1141, 1259, 1310, 1434, 1720, 1723, 2007, 2717, 3306, 3369, 3389, 3905, 4111, 5221, 5900, 6002, 7106, 8080, 8888, 14238, 16012, 19101, 30951], "duration_seconds": "0.038692936", "window_pps": "50"}
+  Evidenze: 50; dettaglio in alerts.json
+
+[SERVICE-001] Possibile probing HTTP rapido
+  192.168.1.10 -> 192.168.1.20
+  Orario: 2026-11-19T21:17:44.897049764Z
+  Osservato: {"completed_exchanges": 5, "unique_paths": 4, "error_paths": 3, "error_responses": 3, "paths": ["/", "/HNAP1", "/nmaplowercheck1795123065", "/sdk"], "observed_span_seconds": "0.064405635", "requests_per_window_second": "5"}
+  Evidenze: 5; dettaglio in alerts.json
+
+[SSH-001] Autenticazioni SSH fallite ripetute
+  192.168.1.10 -> 192.168.1.20
+  Orario: 2026-11-19T22:12:18Z
+  Osservato: {"failed_authentications": 2, "distinct_users": 1, "users": ["soclab"], "source_ports": [51464], "duration_seconds": "6", "failures_per_window_second": "0.03333333333333333333333333333", "connection_context_frames": 4, "server_host": "UbuntuSocLab"}
+  Evidenze: 6; dettaglio in alerts.json
+
+[ICMP-001] Frequenza elevata di ICMP Echo Request
+  192.168.1.10 -> 192.168.1.20
+  Orario: 2026-11-25T21:55:14.867673319Z
+  Osservato: {"echo_request_count": 6, "duration_seconds": "0.511415259", "window_pps": "6", "icmp_type": 8, "icmp_code": 0}
+  Evidenze: 6; dettaglio in alerts.json
+
+[HTTP-001] Possibile enumerazione di risorse HTTP
+  192.168.1.10 -> 192.168.1.20
+  Orario: 2026-11-25T22:20:46.114617883Z
+  Osservato: {"completed_exchanges": 5, "unique_404_paths": 5, "responses_404": 5, "response_404_ratio": "1", "paths_404": ["/admin", "/backup", "/config", "/login", "/test"], "observed_span_seconds": "164.789934799"}
+  Evidenze: 5; dettaglio in alerts.json
+
+NOTE SULLA QUALITÀ DEI DATI:
+- Fuso del log SSH non confermato: gli orari UTC e i collegamenti ai PCAP sono provvisori.
+
+Nessun alert significa che le regole non hanno raggiunto la soglia.
+Questi risultati non misurano l'accuratezza generale su reti reali.

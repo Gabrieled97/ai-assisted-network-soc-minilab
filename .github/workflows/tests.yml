@@ -1,0 +1,41 @@
+name: Offline Python tests
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  detection:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.14'
+      - name: Detection tests
+        working-directory: detection
+        run: python -B -m unittest discover -s tests -v
+      - name: Acquisition tests (simulated tools)
+        working-directory: detection
+        run: python -B -m unittest test_acquisition_supervisor test_alert_deduplicator test_alert_outbox test_continuous_acquisition test_detection_scheduler test_evidence_manager test_network_collector test_outbox_publisher test_soc_orchestrator test_ssh_log_collector test_ssh_temporal_window test_window_manager -v
+  windows-components:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        component: [triage, dashboard, tools]
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.14'
+      - name: Component tests (no inference)
+        working-directory: ${{ matrix.component }}
+        run: python -B -m unittest -v
